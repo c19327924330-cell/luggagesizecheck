@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Luggage Size Checker: Will Your Bag Fit? (in &amp; cm)</title>
+  <meta name="description" content="Free luggage size checker. Enter your bag's 3 sides in inches or cm to compare carry-on, personal item, and checked bag limits from named airlines with official sources." />
+  <link rel="canonical" href="https://luggagesizecheck.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://luggagesizecheck.com/" />
+  <meta property="og:title" content="Luggage Size Checker: Will Your Bag Fit?" />
+  <meta property="og:description" content="Compare your bag against airline carry-on, personal item, and checked bag size limits in inches or cm." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Luggage Size Checker: Will Your Bag Fit?" />
+  <meta name="twitter:description" content="Check carry-on, personal item, and checked luggage dimensions in inches or cm with named airline sources." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Luggage Size Checker",
+    "url": "https://luggagesizecheck.com/",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a { color: var(--primary); }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    header.site-header {
+      padding: 4px 0 12px;
+    }
+
+    .brand {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+      text-decoration: none;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(22px, 5vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .seg3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .seg2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 160px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 6px;
+      min-height: 44px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--primary); }
+
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-link {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 6px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 12px;
+      min-width: 0;
+    }
+
+    legend {
+      font-size: 15px;
+      font-weight: 600;
+      padding: 0;
+      margin-bottom: 6px;
+    }
+
+    .dims3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .input-box label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px;
+      font-size: 16px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    button:focus, input:focus, summary:focus { outline: none; }
+
+    button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(15, 76, 129, 0.35);
+      outline-offset: 1px;
+    }
+
+    .result-box {
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+    }
+
+    .result-box.status-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .result-box.status-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .result-box.status-bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .verdict-title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .verdict-summary {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .metrics-list {
+      margin: 0 0 8px;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    .metrics-list li { margin-bottom: 3px; }
+
+    .compare {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 15px;
+    }
+
+    .compare li {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .compare-item-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 8px 4px;
+      min-height: 40px;
+      font-size: 15px;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .compare-item-btn:hover { text-decoration: underline; }
+
+    .field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin: 12px 0 6px;
+    }
+
+    .hint-text {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .preset-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .preset-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 10px 12px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .preset-btn.selected {
+      border-color: var(--primary);
+      background: #e6f0fa;
+      font-weight: 600;
+    }
+
+    details.limits {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+
+    details.limits summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    details.limits .dims3,
+    details.limits #lin-limits {
+      margin-top: 8px;
+    }
+
+    article.guide h2 {
+      margin: 20px 0 8px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    article.guide h2:first-child { margin-top: 4px; }
+
+    article.guide h3 {
+      margin: 14px 0 6px;
+      font-size: 17px;
+    }
+
+    article.guide p,
+    article.guide li {
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    article.guide ul { padding-left: 20px; }
+
+    footer.site-footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer.site-footer p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main id="main">
+      <header class="site-header">
+        <a class="brand" href="/">luggagesizecheck.com</a>
+        <h1>Luggage Size Checker</h1>
+        <p class="lead">Type your bag's 3 sides in any order. We sort them and compare against airline limits.</p>
+      </header>
+
+      <section id="checker" class="card" aria-labelledby="checker-h">
+        <h2 id="checker-h" class="sr-only">Check your bag size</h2>
+
+        <div class="seg3" role="group" aria-label="Bag type">
+          <button type="button" class="btn active" data-cat="carryon" aria-pressed="true">Carry-on</button>
+          <button type="button" class="btn" data-cat="personal" aria-pressed="false">Personal</button>
+          <button type="button" class="btn" data-cat="checked" aria-pressed="false">Checked</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="seg2" role="group" aria-label="Unit">
+            <button type="button" class="btn active" data-unit="in" aria-pressed="true">in</button>
+            <button type="button" class="btn" data-unit="cm" aria-pressed="false">cm</button>
+          </div>
+          <button type="button" class="btn-link" id="clear-btn">Clear</button>
+        </div>
+
+        <fieldset>
+          <legend>Your packed bag (wheels &amp; handles included)</legend>
+          <div class="dims3">
+            <div class="input-box">
+              <label for="dim-1">Side A</label>
+              <input id="dim-1" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="22" />
+            </div>
+            <div class="input-box">
+              <label for="dim-2">Side B</label>
+              <input id="dim-2" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="14" />
+            </div>
+            <div class="input-box">
+              <label for="dim-3">Side C</label>
+              <input id="dim-3" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="9" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="result-box" class="result-box">
+          <p class="verdict-title" id="verdict-title" role="status" aria-live="polite">Enter your bag's 3 sides</p>
+          <p class="verdict-summary" id="verdict-summary">Any order works. Measure after packing, including wheels and handles.</p>
+          <ul class="metrics-list" id="metrics-list"></ul>
+          <ul class="compare" id="compare-list" aria-label="Compare against all airlines in this category"></ul>
+        </div>
+        <p class="hint-text">Size only. Weight caps, fare rules (some fares charge for carry-ons), and overhead bin space are separate.</p>
+
+        <span class="field-label" id="preset-label">Compare against</span>
+        <div class="preset-buttons" id="preset-buttons" role="group" aria-labelledby="preset-label"></div>
+        <p class="hint-text" id="preset-note"></p>
+
+        <details class="limits">
+          <summary>Edit limits manually</summary>
+          <div id="std-limits" class="dims3">
+            <div class="input-box">
+              <label for="lim-max">Longest</label>
+              <input id="lim-max" type="text" inputmode="decimal" autocomplete="off" />
+            </div>
+            <div class="input-box">
+              <label for="lim-mid">Middle</label>
+              <input id="lim-mid" type="text" inputmode="decimal" autocomplete="off" />
+            </div>
+            <div class="input-box">
+              <label for="lim-min">Shortest</label>
+              <input id="lim-min" type="text" inputmode="decimal" autocomplete="off" />
+            </div>
+          </div>
+          <div id="lin-limits" hidden>
+            <div class="input-box">
+              <label for="lim-linear">Max total (L + W + H)</label>
+              <input id="lim-linear" type="text" inputmode="decimal" autocomplete="off" />
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <article class="card guide">
+        <h2>How to Measure Luggage Accurately</h2>
+        <ul>
+          <li><strong>Include wheels, handles, and bulges:</strong> Measure from the bottom of the wheels to the top of the recessed handle, plus any outer pockets or expanding zippers.</li>
+          <li><strong>Measure after packing:</strong> Soft-sided backpacks and duffels expand noticeably once filled.</li>
+          <li><strong>Any order works:</strong> This tool sorts your three sides from longest to shortest before checking them against each airline's limit.</li>
+        </ul>
+
+        <h2>Airline Size Rules &amp; EU Rule Notes</h2>
+        <h3>Carry-On Bags</h3>
+        <p>Major U.S. airlines such as Delta, United, and American publish <strong>22 × 14 × 9 in</strong> including wheels and handles, though their published metric equivalents differ slightly (Delta and United list <strong>56 × 35 × 23 cm</strong>; American lists <strong>56 × 36 × 23 cm</strong>). Southwest and Frontier list <strong>24 × 16 × 10 in</strong>. European carriers publish metric limits—for example, Lufthansa lists <strong>55 × 40 × 23 cm</strong> (max 8 kg), British Airways and easyJet large cabin bags allow <strong>56 × 45 × 25 cm</strong>, and Ryanair Priority cabin bags allow <strong>55 × 40 × 20 cm</strong>. Note that some Asian and international carriers evaluate carry-ons by a linear sum (such as 115 cm) or lower weight caps; always confirm with your operating carrier.</p>
+
+        <h3>Personal Items &amp; the EU Free Personal Item Rule</h3>
+        <p>Personal items must fit beneath the seat in front of you. Published airline examples include American (<strong>18 × 14 × 8 in</strong> / <strong>45 × 35 × 20 cm</strong>), Frontier (<strong>18 × 14 × 8 in</strong>), United (<strong>17 × 10 × 9 in</strong> / <strong>43 × 25 × 22 cm</strong>), easyJet free small cabin bag (<strong>45 × 36 × 20 cm</strong>), Ryanair free small bag (<strong>40 × 30 × 20 cm</strong>), and British Airways / Lufthansa (<strong>40 × 30 × 15 cm</strong>).</p>
+        <p><strong>Regulation (EU) 2026/2202</strong>, published in the EU Official Journal on 2 October 2026, requires airlines on covered flights to carry one free personal item up to <strong>40 × 30 × 15 cm</strong> (or capable of fitting under the seat ahead) starting <strong>23 October 2027</strong>. This is a guaranteed free minimum, not a maximum—airlines may allow larger personal items. Until that date, each airline's own rules apply. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602202" rel="nofollow noopener" target="_blank">Read the official EUR-Lex text</a>.</p>
+
+        <h3>Checked Baggage Linear Dimensions</h3>
+        <p>Standard checked bags on many U.S. carriers use a <strong>62 linear inches</strong> total (length + width + height, including wheels and handles), with published metric equivalents of <strong>158 cm</strong> (American, United) or <strong>157 cm</strong> (Delta). Weight limits (such as 50 lb / 23 kg on major U.S. carriers or 40 lb on Frontier) are enforced separately.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>If my bag fits the size limit, is it free to bring?</h3>
+        <p>Not always. Some fares—such as most Frontier fares, United Basic Economy on many routes, Ryanair non-Priority fares, easyJet standard fares, and Lufthansa short/medium-haul Economy Basic—charge extra for an overhead carry-on or include only an under-seat personal item. Always check what your specific ticket includes.</p>
+
+        <h3>Does fitting the size limit guarantee overhead bin space?</h3>
+        <p>No. Smaller regional jets, full flights, and later boarding groups can still result in gate-checking a compliant carry-on bag.</p>
+
+        <h3>Why does a 22 × 14 × 9 in bag sometimes fail metric limits?</h3>
+        <p>22 × 14 × 9 in equals roughly <strong>55.9 × 35.6 × 22.9 cm</strong>. Against a <strong>55 × 35 × 23 cm</strong> limit, the 55.9 cm length and 35.6 cm width are already over even though the 22.9 cm depth fits. Against <strong>55 × 40 × 20 cm</strong>, the 22.9 cm depth is over by nearly 3 cm as well.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Airline data last reviewed: 2026-12-04. Policies change without notice; confirm exact dimensions and weight limits with your operating airline before flying.</p>
+      <p>luggagesizecheck.com is an independent tool and is not affiliated with any airline. Airline names are used strictly for identification.</p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var CM = 2.54;
+    var EPS = 1e-6;
+    var NEAR_CM = 1;
+
+    var PRESETS = {
+      carryon: [
+        {
+          id: "delta-united",
+          label: "Delta / United: 22×14×9 in (56×35×23 cm)",
+          in: [22, 14, 9],
+          cm: [56, 35, 23],
+          note: "Includes wheels and handles. United Basic Economy generally excludes overhead carry-on bags on most routes.",
+          src: "https://www.delta.com/us/en/baggage/carry-on-baggage",
+          srcLabel: "Delta official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "american",
+          label: "American Airlines: 22×14×9 in (56×36×23 cm)",
+          in: [22, 14, 9],
+          cm: [56, 36, 23],
+          note: "Includes wheels and handles; must fit the airport sizer and overhead bin.",
+          src: "https://www.aa.com/web/i18n/travel-info/baggage/carry-on-baggage.html",
+          srcLabel: "American Airlines official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "southwest",
+          label: "Southwest: 24×16×10 in",
+          in: [24, 16, 10],
+          note: "Includes wheels, handles, and attachments. Metric conversion is exact (61.0×40.6×25.4 cm).",
+          src: "https://support.southwest.com/helpcenter/article/carryon-baggage-policy",
+          srcLabel: "Southwest official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "frontier",
+          label: "Frontier: 24×16×10 in (paid on most fares)",
+          in: [24, 16, 10],
+          note: "Includes handles, wheels, and straps; 35 lb weight cap. Paid add-on on most fares.",
+          src: "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
+          srcLabel: "Frontier official FAQ",
+          verified: "2026-12-04"
+        },
+        {
+          id: "lufthansa",
+          label: "Lufthansa: 55×40×23 cm (max 8 kg)",
+          in: [55 / CM, 40 / CM, 23 / CM],
+          cm: [55, 40, 23],
+          note: "8 kg weight cap applies. Short/medium-haul Economy Basic fare excludes carry-on trolley.",
+          src: "https://www.lufthansa.com/ao/en/carry-on-baggage",
+          srcLabel: "Lufthansa official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "british-airways",
+          label: "British Airways: 56×45×25 cm (22×18×10 in)",
+          in: [22, 18, 10],
+          cm: [56, 45, 25],
+          note: "Includes wheels and handles; you must be able to lift the bag into the overhead bin unassisted.",
+          src: "https://www.britishairways.com/content/en/us/information/baggage-essentials",
+          srcLabel: "British Airways official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "ryanair-priority",
+          label: "Ryanair (Priority): 55×40×20 cm",
+          in: [55 / CM, 40 / CM, 20 / CM],
+          cm: [55, 40, 20],
+          note: "Requires Priority & 2 Cabin Bags (paid add-on) and is subject to 10 kg weight cap.",
+          src: "https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy",
+          srcLabel: "Ryanair official policy",
+          verified: "2026-12-04"
+        },
+        {
+          id: "easyjet-large",
+          label: "easyJet (Large Cabin Bag): 56×45×25 cm",
+          in: [56 / CM, 45 / CM, 25 / CM],
+          cm: [56, 45, 25],
+          note: "Includes handles and wheels. Paid option or included only with eligible seats/fares.",
+          src: "https://www.easyjet.com/en/help/baggage/cabin-bags",
+          srcLabel: "easyJet official page",
+          verified: "2026-12-04"
+        }
+      ],
+      personal: [
+        {
+          id: "aa-personal",
+          label: "American Airlines: 18×14×8 in (45×35×20 cm)",
+          in: [18, 14, 8],
+          cm: [45, 35, 20],
+          note: "Must fit beneath the seat in front of you.",
+          src: "https://www.aa.com/web/i18n/travel-info/baggage/carry-on-baggage.html",
+          srcLabel: "American Airlines official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "frontier-personal",
+          label: "Frontier: 18×14×8 in (free on all fares)",
+          in: [18, 14, 8],
+          note: "Includes handles, wheels, and straps; 35 lb cap. Checked at boarding; gate sizers are strict.",
+          src: "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
+          srcLabel: "Frontier official FAQ",
+          verified: "2026-12-04"
+        },
+        {
+          id: "united-personal",
+          label: "United: 17×10×9 in (43×25×22 cm)",
+          in: [17, 10, 9],
+          cm: [43, 25, 22],
+          note: "Must fit under the seat in front of you.",
+          src: "https://www.united.com/en/us/fly/baggage.html",
+          srcLabel: "United official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "ryanair-small",
+          label: "Ryanair (Free): 40×30×20 cm",
+          in: [40 / CM, 30 / CM, 20 / CM],
+          cm: [40, 30, 20],
+          note: "Included free in all fares; must fit under the seat in front of you.",
+          src: "https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy",
+          srcLabel: "Ryanair official policy",
+          verified: "2026-12-04"
+        },
+        {
+          id: "easyjet-small",
+          label: "easyJet (Free): 45×36×20 cm",
+          in: [45 / CM, 36 / CM, 20 / CM],
+          cm: [45, 36, 20],
+          note: "Includes handles and wheels; included free and must fit under the seat.",
+          src: "https://www.easyjet.com/en/policy/cabin-bags-faqs",
+          srcLabel: "easyJet official FAQ",
+          verified: "2026-12-04"
+        },
+        {
+          id: "ba-lh-personal",
+          label: "British Airways / Lufthansa: 40×30×15 cm",
+          in: [16, 12, 6],
+          cm: [40, 30, 15],
+          note: "British Airways lists 40×30×15 cm (16×12×6 in); Lufthansa lists 40×30×15 cm for personal items.",
+          src: "https://www.britishairways.com/content/en/us/information/baggage-essentials",
+          srcLabel: "British Airways official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "eu-min-40-30-15",
+          label: "EU free minimum (from 23 Oct 2027): 40×30×15 cm",
+          in: [40 / CM, 30 / CM, 15 / CM],
+          cm: [40, 30, 15],
+          euMin: true,
+          note: "Regulation (EU) 2026/2202: from 23 Oct 2027, covered flights must carry one personal item up to 40×30×15 cm free. This is a guaranteed minimum, not a maximum; airlines may allow larger items. Until then, airline rules apply.",
+          src: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602202",
+          srcLabel: "EUR-Lex official text",
+          verified: "2026-12-04"
+        }
+      ],
+      checked: [
+        {
+          id: "aa-united-checked",
+          label: "American / United: 62 linear in (158 cm)",
+          linIn: 62,
+          linCm: 158,
+          note: "Total L + W + H including wheels and handles. Standard economy weight limit is 50 lb (23 kg).",
+          src: "https://www.aa.com/web/i18n/travel-info/baggage/checked-baggage-policy.html",
+          srcLabel: "American Airlines official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "delta-checked",
+          label: "Delta: 62 linear in (157 cm)",
+          linIn: 62,
+          linCm: 157,
+          note: "Delta publishes 62 linear inches (157 cm) and 50 lb (23 kg) for standard checked bags.",
+          src: "https://www.delta.com/us/en/baggage/checked-baggage/medallion-baggage-allowance",
+          srcLabel: "Delta official page",
+          verified: "2026-12-04"
+        },
+        {
+          id: "frontier-checked",
+          label: "Frontier: 62 linear in (max 40 lb)",
+          linIn: 62,
+          note: "Length + width + depth including wheels, handles, and straps. Lower 40 lb weight limit; paid add-on.",
+          src: "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
+          srcLabel: "Frontier official FAQ",
+          verified: "2026-12-04"
+        }
+      ]
+    };
+
+    var S = {
+      cat: "carryon",
+      unit: "in",
+      presetId: "delta-united",
+      bagCm: [NaN, NaN, NaN],
+      customLimCm: null,
+      customLinCm: null
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var bagEls = [$("dim-1"), $("dim-2"), $("dim-3")];
+    var limEls = [$("lim-max"), $("lim-mid"), $("lim-min")];
+    var linEl = $("lim-linear");
+    var desc = function (a) { return a.slice().sort(function (x, y) { return y - x; }); };
+
+    function parse(s) {
+      var n = parseFloat(String(s).trim().replace(/,/g, ".").replace(/[^\d.]/g, ""));
+      return Number.isFinite(n) && n > 0 && n < 1000 ? n : NaN;
+    }
+
+    function toCm(n) { return S.unit === "cm" ? n : n * CM; }
+    function fromCm(c) { return S.unit === "cm" ? c : c / CM; }
+    function r1(n) { return Math.round(n * 10) / 10; }
+    function show(c) { return Number.isFinite(c) ? String(r1(fromCm(c))) : ""; }
+
+    function fmt(c) {
+      var i = r1(c / CM);
+      var m = r1(c);
+      return S.unit === "in" ? i + " in (" + m + " cm)" : m + " cm (" + i + " in)";
+    }
+
+    function gap(c) {
+      var v = Math.abs(fromCm(c));
+      return (v < 0.05 ? "<0.1" : r1(v)) + " " + S.unit;
+    }
+
+    function preset() {
+      return PRESETS[S.cat].filter(function (p) { return p.id === S.presetId; })[0] || null;
+    }
+
+    function presetLim(p) {
+      if (S.cat === "checked") {
+        return { lin: S.unit === "cm" && p.linCm ? p.linCm : p.linIn * CM };
+      }
+      return {
+        dims: desc(S.unit === "cm" && p.cm ? p.cm : p.in.map(function (v) { return v * CM; }))
+      };
+    }
+
+    function currentLim() {
+      var p = preset();
+      if (p) return presetLim(p);
+      return S.cat === "checked"
+        ? { lin: S.customLinCm }
+        : { dims: S.customLimCm ? desc(S.customLimCm) : null };
+    }
+
+    function evaluate(bagS, lim) {
+      if (S.cat === "checked") {
+        var sum = bagS[0] + bagS[1] + bagS[2];
+        var g = lim.lin - sum;
+        return { sum: sum, gap: g, status: g < -EPS ? "bad" : g < NEAR_CM ? "near" : "ok" };
+      }
+      var gaps = lim.dims.map(function (l, i) { return l - bagS[i]; });
+      var min = Math.min.apply(null, gaps);
+      return { gaps: gaps, min: min, status: min < -EPS ? "bad" : min < NEAR_CM ? "near" : "ok" };
+    }
+
+    function unitHint() {
+      var big = Math.max.apply(null, S.bagCm.map(fromCm));
+      if (S.cat === "checked") {
+        if (S.unit === "in" && big > 45) return "These numbers look like centimeters. Tap “cm” above?";
+        if (S.unit === "cm" && big < 35) return "These numbers look like inches. Tap “in” above?";
+      } else if (S.cat === "personal") {
+        if (S.unit === "in" && big > 25) return "These numbers look like centimeters. Tap “cm” above?";
+        if (S.unit === "cm" && big < 22) return "These numbers look like inches. Tap “in” above?";
+      } else {
+        if (S.unit === "in" && big > 32) return "These numbers look like centimeters. Tap “cm” above?";
+        if (S.unit === "cm" && big < 26) return "These numbers look like inches. Tap “in” above?";
+      }
+      return "";
+    }
+
+    function updatePlaceholders() {
+      var ph = S.cat === "checked"
+        ? (S.unit === "in" ? ["27", "20", "11"] : ["68", "50", "28"])
+        : S.cat === "personal"
+          ? (S.unit === "in" ? ["18", "14", "8"] : ["40", "30", "15"])
+          : (S.unit === "in" ? ["22", "14", "9"] : ["55", "40", "23"]);
+      bagEls.forEach(function (el, i) { el.placeholder = ph[i]; });
+    }
+
+    function calculate() {
+      var box = $("result-box");
+      var t = $("verdict-title");
+      var s = $("verdict-summary");
+      var ul = $("metrics-list");
+      var cmp = $("compare-list");
+      ul.textContent = "";
+      cmp.textContent = "";
+
+      if (S.bagCm.some(function (v) { return !Number.isFinite(v); })) {
+        box.className = "result-box";
+        t.textContent = "Enter your bag's 3 sides";
+        s.textContent = "Any order works. Measure after packing, including wheels and handles.";
+        return syncHash();
+      }
+
+      var bagS = desc(S.bagCm);
+      var lim = currentLim();
+      var ok = S.cat === "checked"
+        ? Number.isFinite(lim.lin) && lim.lin > 0
+        : !!lim.dims && lim.dims.every(function (v) { return Number.isFinite(v) && v > 0; });
+
+      if (!ok) {
+        box.className = "result-box status-warn";
+        t.textContent = "Enter valid limits";
+        s.textContent = "Pick an airline below or enter positive numbers in Edit limits manually.";
+        return;
+      }
+
+      var r = evaluate(bagS, lim);
+      var p = preset();
+      var items = [];
+
+      if (p && p.euMin) {
+        box.className = "result-box " + (r.status === "bad" ? "status-warn" : "status-ok");
+        t.textContent = r.status === "bad"
+          ? "Larger than the EU guaranteed free size"
+          : "Within the EU guaranteed free size";
+        s.textContent = r.status === "bad"
+          ? "Your airline may still allow it free. Regulation (EU) 2026/2202 only guarantees 40×30×15 cm from 23 Oct 2027."
+          : "From 23 Oct 2027, covered EU flights must accept this free. Before then, your airline's own rule applies.";
+        ["Longest", "Middle", "Shortest"].forEach(function (n, i) {
+          var g = r.gaps[i];
+          var rel = Math.abs(g) <= EPS ? "at limit" : g < 0 ? "larger by " + gap(-g) : "under by " + gap(g);
+          items.push(n + ": " + fmt(bagS[i]) + " vs " + fmt(lim.dims[i]) + " (" + rel + ")");
+        });
+      } else {
+        box.className = "result-box status-" + (r.status === "ok" ? "ok" : r.status === "near" ? "warn" : "bad");
+        if (S.cat === "checked") {
+          if (r.status === "bad") {
+            t.textContent = "Too big — over by " + gap(r.gap);
+          } else if (Math.abs(r.gap) <= EPS) {
+            t.textContent = "At exact limit — zero margin";
+          } else if (r.status === "near") {
+            t.textContent = "Fits, only " + gap(r.gap) + " to spare";
+          } else {
+            t.textContent = "Fits (" + gap(r.gap) + " to spare)";
+          }
+          s.textContent = "Total " + fmt(r.sum) + " vs. limit " + fmt(lim.lin) + ".";
+        } else {
+          if (r.status === "bad") {
+            t.textContent = "Too big — over by " + gap(-r.min);
+            s.textContent = "At least one side exceeds the selected limit.";
+          } else if (Math.abs(r.min) <= EPS) {
+            t.textContent = "At exact limit — zero margin";
+            s.textContent = "Metal gate sizers have zero give. A hard-shell bag right at the limit may not drop in.";
+          } else if (r.status === "near") {
+            t.textContent = "Fits, but only " + gap(r.min) + " to spare";
+            s.textContent = "Metal gate sizers have zero give. A hard-shell bag this close may fail at the gate.";
+          } else {
+            t.textContent = "Fits (" + gap(r.min) + " to spare on tightest side)";
+            s.textContent = "";
+          }
+          ["Longest", "Middle", "Shortest"].forEach(function (n, i) {
+            var g = r.gaps[i];
+            var rel = Math.abs(g) <= EPS ? "at limit" : g < 0 ? "over by " + gap(-g) : "under by " + gap(g);
+            items.push(n + ": " + fmt(bagS[i]) + " vs " + fmt(lim.dims[i]) + " (" + rel + ")");
+          });
+        }
+      }
+
+      var h = unitHint();
+      if (h) items.unshift("⚠ " + h);
+
+      items.forEach(function (txt) {
+        var li = document.createElement("li");
+        li.textContent = txt;
+        ul.appendChild(li);
+      });
+
+      PRESETS[S.cat].forEach(function (q) {
+        var st = evaluate(bagS, presetLim(q)).status;
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "compare-item-btn";
+        var prefix = q.euMin && st === "bad"
+          ? "ℹ "
+          : (st === "bad" ? "✗ " : st === "near" ? "≈ " : "✓ ");
+        var suffix = q.euMin && st === "bad" ? " — larger than guaranteed minimum" : "";
+        btn.textContent = prefix + q.label + suffix;
+        btn.addEventListener("click", function () { applyPreset(q); });
+        li.appendChild(btn);
+        cmp.appendChild(li);
+      });
+
+      syncHash();
+    }
+
+    function renderPresets() {
+      var wrap = $("preset-buttons");
+      var note = $("preset-note");
+      var p = preset();
+      wrap.textContent = "";
+
+      PRESETS[S.cat].forEach(function (q) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-btn" + (q.id === S.presetId ? " selected" : "");
+        b.setAttribute("aria-pressed", String(q.id === S.presetId));
+        b.textContent = q.label;
+        b.addEventListener("click", function () { applyPreset(q); });
+        wrap.appendChild(b);
+      });
+
+      note.textContent = "";
+      if (!p) {
+        note.textContent = "Custom limits active. Verify exact dimensions with your operating airline.";
+        return;
+      }
+      note.appendChild(document.createTextNode(p.note + " "));
+      var a = document.createElement("a");
+      a.href = p.src;
+      a.rel = "nofollow noopener";
+      a.target = "_blank";
+      a.textContent = (p.srcLabel || "Source") + " (checked " + p.verified + ")";
+      note.appendChild(a);
+    }
+
+    function syncFields() {
+      bagEls.forEach(function (el, i) {
+        if (document.activeElement !== el) el.value = show(S.bagCm[i]);
+      });
+      var lim = currentLim();
+      $("std-limits").hidden = S.cat === "checked";
+      $("lin-limits").hidden = S.cat !== "checked";
+      if (S.cat === "checked") {
+        if (document.activeElement !== linEl) linEl.value = show(lim.lin);
+      } else if (lim.dims) {
+        limEls.forEach(function (el, i) {
+          if (document.activeElement !== el) el.value = show(lim.dims[i]);
+        });
+      }
+      updatePlaceholders();
+    }
+
+    function applyPreset(p) {
+      S.presetId = p.id;
+      S.customLimCm = null;
+      S.customLinCm = null;
+      renderPresets();
+      syncFields();
+      calculate();
+    }
+
+    function setPressed(sel, key, val) {
+      document.querySelectorAll(sel).forEach(function (b) {
+        var on = b.dataset[key] === val;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    function setCat(c) {
+      S.cat = c;
+      setPressed("[data-cat]", "cat", c);
+      applyPreset(PRESETS[c][0]);
+    }
+
+    function setUnit(u) {
+      if (u === S.unit) return;
+      S.unit = u;
+      setPressed("[data-unit]", "unit", u);
+      syncFields();
+      calculate();
+    }
+
+    function syncHash() {
+      if (S.bagCm.some(function (v) { return !Number.isFinite(v); })) {
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        return;
+      }
+      var b = S.bagCm.map(function (c) { return r1(fromCm(c)); }).join(",");
+      history.replaceState(null, "", "#c=" + S.cat + "&u=" + S.unit + "&b=" + b + (S.presetId ? "&p=" + S.presetId : ""));
+    }
+
+    function readHash() {
+      var q = {};
+      location.hash.slice(1).split("&").forEach(function (kv) {
+        var a = kv.split("=");
+        if (a[1]) q[a[0]] = decodeURIComponent(a[1]);
+      });
+      if (PRESETS[q.c]) {
+        S.cat = q.c;
+        S.presetId = PRESETS[q.c][0].id;
+      }
+      if (q.u === "cm" || q.u === "in") S.unit = q.u;
+      if (q.p && PRESETS[S.cat].some(function (p) { return p.id === q.p; })) S.presetId = q.p;
+      if (q.b) {
+        var v = q.b.split(",").map(parse);
+        if (v.length === 3 && v.every(Number.isFinite)) S.bagCm = v.map(toCm);
+      }
+    }
+
+    bagEls.forEach(function (el, i) {
+      el.addEventListener("input", function () {
+        S.bagCm[i] = toCm(parse(el.value));
+        calculate();
+      });
+    });
+
+    limEls.forEach(function (el, i) {
+      el.addEventListener("input", function () {
+        if (!S.customLimCm) {
+          S.customLimCm = (currentLim().dims || [NaN, NaN, NaN]).slice();
+        }
+        S.presetId = null;
+        S.customLimCm[i] = toCm(parse(el.value));
+        renderPresets();
+        calculate();
+      });
+    });
+
+    linEl.addEventListener("input", function () {
+      S.presetId = null;
+      S.customLinCm = toCm(parse(linEl.value));
+      renderPresets();
+      calculate();
+    });
+
+    $("clear-btn").addEventListener("click", function () {
+      S.bagCm = [NaN, NaN, NaN];
+      bagEls.forEach(function (el) { el.value = ""; });
+      calculate();
+      bagEls[0].focus();
+    });
+
+    document.querySelectorAll("[data-cat]").forEach(function (b) {
+      b.addEventListener("click", function () { setCat(b.dataset.cat); });
+    });
+
+    document.querySelectorAll("[data-unit]").forEach(function (b) {
+      b.addEventListener("click", function () { setUnit(b.dataset.unit); });
+    });
+
+    readHash();
+    setPressed("[data-cat]", "cat", S.cat);
+    setPressed("[data-unit]", "unit", S.unit);
+    renderPresets();
+    syncFields();
+    calculate();
+  })();
+  </script>
+</body>
+</html>
