@@ -3,1265 +3,466 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X630Z3D8VS"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-X630Z3D8VS');
-  </script>
-
   <title>Luggage Size Checker: Will Your Bag Fit? (in &amp; cm)</title>
-  <meta name="description" content="Free luggage size checker. Enter your bag's 3 sides in inches or cm to compare carry-on, personal item, and checked bag limits from named airlines with official sources." />
+  <meta name="description" content="Free luggage size checker for carry-on, personal item, and checked bags. Enter your 3 sides in inches or cm to compare major airline limits fast." />
   <link rel="canonical" href="https://luggagesizecheck.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#0f4c81" />
+  <link rel="stylesheet" href="/styles.css" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LuggageSizeCheck" />
   <meta property="og:url" content="https://luggagesizecheck.com/" />
-  <meta property="og:title" content="Luggage Size Checker: Will Your Bag Fit?" />
-  <meta property="og:description" content="Compare your bag against airline carry-on, personal item, and checked bag size limits in inches or cm." />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Luggage Size Checker: Will Your Bag Fit?" />
-  <meta name="twitter:description" content="Check carry-on, personal item, and checked luggage dimensions in inches or cm with named airline sources." />
+  <meta property="og:title" content="Luggage Size Checker: Will Your Bag Fit? (in &amp; cm)" />
+  <meta property="og:description" content="Free luggage size checker for carry-on, personal item, and checked bags. Enter your 3 sides in inches or cm to compare major airline limits fast." />
+  <meta property="og:image" content="https://luggagesizecheck.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Luggage Size Checker: Will Your Bag Fit? (in &amp; cm)" />
+  <meta name="twitter:description" content="Compare carry-on, personal item, and checked bag dimensions in inches or cm with a live 3D airline sizer overlay." />
+  <meta name="twitter:image" content="https://luggagesizecheck.com/og-image.png" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X630Z3D8VS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X630Z3D8VS');
+</script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Luggage Size Checker",
-    "url": "https://luggagesizecheck.com/",
-    "applicationCategory": "TravelApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-  <style>
-    :root {
-      --bg: #f4f7fa;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --surface-tint: #eef4fa;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #0f4c81;
-      --primary-dark: #0b3961;
-      --ok-bg: #ecfdf5;
-      --ok-border: #10b981;
-      --ok-text: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
-      --warn-text: #92400e;
-      --bad-bg: #fef2f2;
-      --bad-border: #ef4444;
-      --bad-text: #991b1b;
-      --radius: 14px;
-      --radius-sm: 10px;
-      --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    * { box-sizing: border-box; }
-
-    [hidden] { display: none !important; }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    a { color: var(--primary); }
-
-    .container {
-      width: 100%;
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 10px 14px calc(36px + env(safe-area-inset-bottom));
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 0 8px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 44px;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 10px;
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-      background: var(--surface-tint);
-    }
-
-    @media (max-width: 599px) {
-      .nav-links { display: none; }
-    }
-
-    header.hero {
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0 0 4px;
-      font-size: clamp(22px, 5vw, 32px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      width: 100%;
-    }
-
-    .seg3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .seg2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      width: 156px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 10px 6px;
-      min-height: 44px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover { border-color: var(--primary); }
-
-    .btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-link {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--primary);
-      font-size: 15px;
-      font-weight: 600;
-      min-height: 44px;
-      padding: 0 8px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    fieldset {
-      border: 0;
-      padding: 0;
-      margin: 0 0 12px;
-      min-width: 0;
-    }
-
-    legend {
-      font-size: 15px;
-      font-weight: 600;
-      padding: 0;
-      margin-bottom: 6px;
-    }
-
-    .dims3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .input-box label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px;
-      font-size: 16px;
-      color: var(--text);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    button:focus, input:focus, summary:focus { outline: none; }
-
-    button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
-      outline: 3px solid rgba(15, 76, 129, 0.35);
-      outline-offset: 2px;
-    }
-
-    .result-box {
-      border-radius: var(--radius);
-      padding: 14px;
-      border: 2px solid var(--border);
-      background: var(--surface-soft);
-      margin-bottom: 10px;
-    }
-
-    .result-box.status-ok {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .result-box.status-warn {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-      color: var(--warn-text);
-    }
-
-    .result-box.status-bad {
-      background: var(--bad-bg);
-      border-color: var(--bad-border);
-      color: var(--bad-text);
-    }
-
-    .verdict-title {
-      margin: 0 0 4px;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .verdict-summary {
-      margin: 0 0 8px;
-      font-size: 15px;
-    }
-
-    .metrics-list {
-      margin: 0 0 8px;
-      padding-left: 18px;
-      font-size: 15px;
-    }
-
-    .metrics-list li { margin-bottom: 3px; }
-
-    .compare-wrap {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(15, 23, 42, 0.12);
-    }
-
-    .compare-heading {
-      margin: 0 0 6px;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      opacity: 0.85;
-    }
-
-    .compare {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 4px;
-      font-size: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .compare {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://luggagesizecheck.com/#organization",
+      "name": "LuggageSizeCheck",
+      "url": "https://luggagesizecheck.com/",
+      "logo": "https://luggagesizecheck.com/favicon.svg",
+      "email": "hello@luggagesizecheck.com"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://luggagesizecheck.com/#webapp",
+      "name": "Luggage Size Checker",
+      "url": "https://luggagesizecheck.com/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free luggage size checker for carry-on, personal item, and checked bags with live 3D airline sizer preview in inches and centimeters.",
+      "publisher": {
+        "@id": "https://luggagesizecheck.com/#organization"
       }
-    }
-
-    .compare li {
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.55);
-    }
-
-    .compare-item-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      text-align: left;
-      background: transparent;
-      border: 0;
-      padding: 8px 10px;
-      min-height: 44px;
-      font-size: 14px;
-      line-height: 1.35;
-      color: inherit;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .compare-item-btn:hover {
-      background: rgba(255, 255, 255, 0.85);
-      text-decoration: underline;
-    }
-
-    .compare-item-btn[aria-current="true"] {
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .field-label {
-      display: block;
-      font-size: 15px;
-      font-weight: 700;
-      margin: 12px 0 6px;
-    }
-
-    .hint-text {
-      margin: 6px 0 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .preset-buttons {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .preset-buttons {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .preset-btn {
-      text-align: left;
-      padding: 10px 12px;
-      min-height: 46px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.4;
-      cursor: pointer;
-    }
-
-    .preset-btn:hover { border-color: var(--primary); }
-
-    .preset-btn.selected {
-      border-color: var(--primary);
-      background: var(--surface-tint);
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
-
-    details.limits {
-      margin-top: 12px;
-      border-top: 1px solid var(--border);
-      padding-top: 6px;
-    }
-
-    details.limits summary {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    details.limits .dims3,
-    details.limits #lin-limits {
-      margin-top: 8px;
-    }
-
-    .guide-block {
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .guide-block:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    article.guide h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      line-height: 1.3;
-    }
-
-    article.guide h3 {
-      margin: 14px 0 6px;
-      font-size: 17px;
-      color: var(--primary-dark);
-    }
-
-    article.guide p {
-      margin: 0 0 10px;
-      font-size: 16px;
-      color: var(--text);
-    }
-
-    article.guide ul {
-      margin: 0 0 10px;
-      padding-left: 20px;
-    }
-
-    article.guide li {
-      margin-bottom: 6px;
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    footer.site-footer {
-      margin-top: 20px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer.site-footer p { margin: 4px 0; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="topbar">
-      <a class="brand" href="/">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>luggagesizecheck.com</span>
-      </a>
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#checker">Checker</a>
-        <a href="#measurement">Measurement</a>
-        <a href="#rules">Airlines &amp; EU</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </div>
-
-    <main id="main">
-      <header class="hero">
-        <h1>Luggage Size Checker</h1>
-        <p class="lead">Type your bag's 3 sides in any order. We sort them and compare against airline limits.</p>
-      </header>
-
-      <section id="checker" class="card" aria-labelledby="checker-h">
-        <h2 id="checker-h" class="sr-only">Check your bag size</h2>
-
-        <div class="seg3" role="group" aria-label="Bag type">
-          <button type="button" class="btn active" data-cat="carryon" aria-pressed="true">Carry-on</button>
-          <button type="button" class="btn" data-cat="personal" aria-pressed="false">Personal</button>
-          <button type="button" class="btn" data-cat="checked" aria-pressed="false">Checked</button>
-        </div>
-
-        <div class="controls-bar">
-          <div class="seg2" role="group" aria-label="Unit">
-            <button type="button" class="btn active" data-unit="in" aria-pressed="true">in</button>
-            <button type="button" class="btn" data-unit="cm" aria-pressed="false">cm</button>
-          </div>
-          <button type="button" class="btn-link" id="clear-btn">Clear</button>
-        </div>
-
-        <fieldset>
-          <legend>Your packed bag (wheels &amp; handles included)</legend>
-          <div class="dims3">
-            <div class="input-box">
-              <label for="dim-1">Side A</label>
-              <input id="dim-1" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="22" />
-            </div>
-            <div class="input-box">
-              <label for="dim-2">Side B</label>
-              <input id="dim-2" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="14" />
-            </div>
-            <div class="input-box">
-              <label for="dim-3">Side C</label>
-              <input id="dim-3" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="9" />
-            </div>
-          </div>
-        </fieldset>
-
-        <div id="result-box" class="result-box">
-          <p class="verdict-title" id="verdict-title" role="status" aria-live="polite">Enter your bag's 3 sides</p>
-          <p class="verdict-summary" id="verdict-summary">Any order works. Measure after packing, including wheels and handles.</p>
-          <ul class="metrics-list" id="metrics-list"></ul>
-          <div id="compare-wrap" class="compare-wrap" hidden>
-            <p class="compare-heading">All airlines in this category</p>
-            <ul class="compare" id="compare-list" aria-label="Compare against all airlines in this category"></ul>
-          </div>
-        </div>
-        <p class="hint-text">Size only. Weight caps, fare rules (some fares charge for carry-ons), and overhead bin space are separate.</p>
-
-        <span class="field-label" id="preset-label">Compare against</span>
-        <div class="preset-buttons" id="preset-buttons" role="group" aria-labelledby="preset-label"></div>
-        <p class="hint-text" id="preset-note"></p>
-
-        <details class="limits">
-          <summary>Edit limits manually</summary>
-          <div id="std-limits" class="dims3">
-            <div class="input-box">
-              <label for="lim-max">Longest</label>
-              <input id="lim-max" type="text" inputmode="decimal" autocomplete="off" />
-            </div>
-            <div class="input-box">
-              <label for="lim-mid">Middle</label>
-              <input id="lim-mid" type="text" inputmode="decimal" autocomplete="off" />
-            </div>
-            <div class="input-box">
-              <label for="lim-min">Shortest</label>
-              <input id="lim-min" type="text" inputmode="decimal" autocomplete="off" />
-            </div>
-          </div>
-          <div id="lin-limits" hidden>
-            <div class="input-box">
-              <label for="lim-linear">Max total (L + W + H)</label>
-              <input id="lim-linear" type="text" inputmode="decimal" autocomplete="off" />
-            </div>
-          </div>
-        </details>
-      </section>
-
-      <article class="card guide">
-        <div id="measurement" class="guide-block">
-          <h2>How to Measure Luggage Accurately</h2>
-          <ul>
-            <li><strong>Include wheels, handles, and bulges:</strong> Measure from the bottom of the wheels to the top of the recessed handle, plus any outer pockets or expanding zippers.</li>
-            <li><strong>Measure after packing:</strong> Soft-sided backpacks and duffels expand noticeably once filled.</li>
-            <li><strong>Any order works:</strong> This tool sorts your three sides from longest to shortest before checking them against each airline's limit.</li>
-          </ul>
-        </div>
-
-        <div id="rules" class="guide-block">
-          <h2>Airline Size Rules &amp; EU Rule Notes</h2>
-          <h3>Carry-On Bags</h3>
-          <p>Major U.S. airlines such as Delta, United, and American publish <strong>22 × 14 × 9 in</strong> including wheels and handles, though their published metric equivalents differ slightly (Delta and United list <strong>56 × 35 × 23 cm</strong>; American lists <strong>56 × 36 × 23 cm</strong>). Southwest and Frontier list <strong>24 × 16 × 10 in</strong>. European carriers publish metric limits—for example, Lufthansa lists <strong>55 × 40 × 23 cm</strong> (max 8 kg), British Airways and easyJet large cabin bags allow <strong>56 × 45 × 25 cm</strong>, and Ryanair Priority cabin bags allow <strong>55 × 40 × 20 cm</strong>. Note that some Asian and international carriers evaluate carry-ons by a linear sum (such as 115 cm) or lower weight caps; always confirm with your operating carrier.</p>
-
-          <h3>Personal Items &amp; the EU Free Personal Item Rule</h3>
-          <p>Personal items must fit beneath the seat in front of you. Published airline examples include American (<strong>18 × 14 × 8 in</strong> / <strong>45 × 35 × 20 cm</strong>), Frontier (<strong>18 × 14 × 8 in</strong>), United (<strong>17 × 10 × 9 in</strong> / <strong>43 × 25 × 22 cm</strong>), easyJet free small cabin bag (<strong>45 × 36 × 20 cm</strong>), Ryanair free small bag (<strong>40 × 30 × 20 cm</strong>), British Airways (<strong>40 × 30 × 15 cm</strong> / <strong>16 × 12 × 6 in</strong>), and Lufthansa (<strong>40 × 30 × 15 cm</strong>).</p>
-          <p><strong>Regulation (EU) 2026/2202</strong>, published in the EU Official Journal on 2 October 2026, requires airlines on covered flights to carry one free personal item up to <strong>40 × 30 × 15 cm</strong> (or capable of fitting under the seat ahead) starting <strong>23 October 2027</strong>. This is a guaranteed free minimum, not a maximum—airlines may allow larger personal items. Until that date, each airline's own rules apply. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602202" rel="nofollow noopener" target="_blank">Read the official EUR-Lex text</a>.</p>
-
-          <h3>Checked Baggage Linear Dimensions</h3>
-          <p>Standard checked bags on many U.S. carriers use a <strong>62 linear inches</strong> total (length + width + height, including wheels and handles), with published metric equivalents of <strong>158 cm</strong> (American, United) or <strong>157 cm</strong> (Delta). Weight limits (such as 50 lb / 23 kg on major U.S. carriers or 40 lb on Frontier) are enforced separately.</p>
-        </div>
-
-        <div id="faq" class="guide-block">
-          <h2>Frequently Asked Questions</h2>
-          <h3>If my bag fits the size limit, is it free to bring?</h3>
-          <p>Not always. Some fares—such as most Frontier fares, United Basic Economy on many routes, Ryanair non-Priority fares, easyJet standard fares, and Lufthansa short/medium-haul Economy Basic—charge extra for an overhead carry-on or include only an under-seat personal item. Always check what your specific ticket includes.</p>
-
-          <h3>Does fitting the size limit guarantee overhead bin space?</h3>
-          <p>No. Smaller regional jets, full flights, and later boarding groups can still result in gate-checking a compliant carry-on bag.</p>
-
-          <h3>Why does a 22 × 14 × 9 in bag sometimes fail metric limits?</h3>
-          <p>22 × 14 × 9 in equals roughly <strong>55.9 × 35.6 × 22.9 cm</strong>. Against a <strong>55 × 35 × 23 cm</strong> limit, the 55.9 cm length and 35.6 cm width are already over even though the 22.9 cm depth fits. Against <strong>55 × 40 × 20 cm</strong>, the 22.9 cm depth is over by nearly 3 cm as well.</p>
-        </div>
-      </article>
-    </main>
-
-    <footer class="site-footer">
-      <p>Airline data last reviewed: 2026-12-04. Policies change without notice; confirm exact dimensions and weight limits with your operating airline before flying.</p>
-      <p>luggagesizecheck.com is an independent tool and is not affiliated with any airline. Airline names are used strictly for identification.</p>
-    </footer>
-  </div>
-
-  <script>
-  (function () {
-    "use strict";
-    var CM = 2.54;
-    var EPS = 1e-6;
-    var NEAR_CM = 1;
-
-    var PRESETS = {
-      carryon: [
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://luggagesizecheck.com/#faq",
+      "mainEntity": [
         {
-          id: "delta-united",
-          label: "Delta / United: 22×14×9 in (56×35×23 cm)",
-          in: [22, 14, 9],
-          cm: [56, 35, 23],
-          note: "Includes wheels and handles. United Basic Economy (not Delta) generally excludes overhead carry-on bags on most routes.",
-          src: "https://www.delta.com/us/en/baggage/carry-on-baggage",
-          srcLabel: "Delta official page",
-          verified: "2026-12-04"
+          "@type": "Question",
+          "name": "Are wheels included in airline luggage measurements for Ryanair and US carriers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both US airlines (Delta, American, United, Southwest, Frontier) and European carriers (Ryanair, easyJet, Lufthansa, British Airways) measure total exterior dimensions from the floor across spinner wheels to the top retracted handle."
+          }
         },
         {
-          id: "american",
-          label: "American Airlines: 22×14×9 in (56×36×23 cm)",
-          in: [22, 14, 9],
-          cm: [56, 36, 23],
-          note: "Includes wheels and handles; must fit the airport sizer and overhead bin.",
-          src: "https://www.aa.com/web/i18n/travel-info/baggage/carry-on-baggage.html",
-          srcLabel: "American Airlines official page",
-          verified: "2026-12-04"
+          "@type": "Question",
+          "name": "Why does a standard 22 \u00d7 14 \u00d7 9 in carry-on sometimes fail European metric limits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 22 \u00d7 14 \u00d7 9 in US suitcase measures roughly 55.9 \u00d7 35.6 \u00d7 22.9 cm. Several European airlines cap height at 55 cm (21.65 in) or depth at 20 cm (7.87 in, such as Ryanair Priority), causing a standard US 9-inch deep roller to fail the metal gate sizer."
+          }
         },
         {
-          id: "southwest",
-          label: "Southwest: 24×16×10 in",
-          in: [24, 16, 10],
-          note: "Includes wheels, handles, and attachments. Metric conversion is exact (61.0×40.6×25.4 cm).",
-          src: "https://support.southwest.com/helpcenter/article/carryon-baggage-policy",
-          srcLabel: "Southwest official page",
-          verified: "2026-12-04"
+          "@type": "Question",
+          "name": "If my suitcase passes the luggage size checker, is it guaranteed free in the cabin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Passing size limits confirms dimensional fit, but cabin eligibility still depends on your ticket fare class (for example, United Basic Economy and standard Ryanair or easyJet fares include only a personal item) as well as airline weight limits."
+          }
         },
         {
-          id: "frontier",
-          label: "Frontier: 24×16×10 in (paid on most fares)",
-          in: [24, 16, 10],
-          note: "Includes handles, wheels, and straps; 35 lb weight cap. Paid add-on on most fares.",
-          src: "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
-          srcLabel: "Frontier official FAQ",
-          verified: "2026-12-04"
+          "@type": "Question",
+          "name": "How do airlines calculate checked luggage linear dimensions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Airlines add exterior height, width, and depth together (H + W + D). Most major carriers set standard checked luggage limits at 62 linear inches (158 cm, or 157 cm on Delta) and 50 lbs (23 kg), while Frontier enforces a stricter 40 lb weight limit."
+          }
         },
         {
-          id: "lufthansa",
-          label: "Lufthansa: 55×40×23 cm (max 8 kg)",
-          in: [55 / CM, 40 / CM, 23 / CM],
-          cm: [55, 40, 23],
-          note: "8 kg weight cap applies. Short/medium-haul Economy Basic fare excludes carry-on trolley.",
-          src: "https://www.lufthansa.com/ao/en/carry-on-baggage",
-          srcLabel: "Lufthansa official page",
-          verified: "2026-12-04"
+          "@type": "Question",
+          "name": "What is the new EU free personal item rule under Regulation (EU) 2026/2202?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regulation (EU) 2026/2202 establishes a minimum free under-seat personal item standard of 40 \u00d7 30 \u00d7 15 cm across EU flights, taking effect on October 23, 2027. Until that date, each European airline enforces its own published under-seat policy."
+          }
         },
         {
-          id: "british-airways",
-          label: "British Airways: 56×45×25 cm (22×18×10 in)",
-          in: [22, 18, 10],
-          cm: [56, 45, 25],
-          note: "Includes wheels and handles; you must be able to lift the bag into the overhead bin unassisted.",
-          src: "https://www.britishairways.com/content/en/us/information/baggage-essentials",
-          srcLabel: "British Airways official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "ryanair-priority",
-          label: "Ryanair (Priority): 55×40×20 cm",
-          in: [55 / CM, 40 / CM, 20 / CM],
-          cm: [55, 40, 20],
-          note: "Requires Priority & 2 Cabin Bags (paid add-on) and is subject to 10 kg weight cap.",
-          src: "https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy",
-          srcLabel: "Ryanair official policy",
-          verified: "2026-12-04"
-        },
-        {
-          id: "easyjet-large",
-          label: "easyJet (Large Cabin Bag): 56×45×25 cm",
-          in: [56 / CM, 45 / CM, 25 / CM],
-          cm: [56, 45, 25],
-          note: "Includes handles and wheels. Paid option or included only with eligible seats/fares.",
-          src: "https://www.easyjet.com/en/help/baggage/cabin-bags",
-          srcLabel: "easyJet official page",
-          verified: "2026-12-04"
-        }
-      ],
-      personal: [
-        {
-          id: "aa-personal",
-          label: "American Airlines: 18×14×8 in (45×35×20 cm)",
-          in: [18, 14, 8],
-          cm: [45, 35, 20],
-          note: "Must fit beneath the seat in front of you.",
-          src: "https://www.aa.com/web/i18n/travel-info/baggage/carry-on-baggage.html",
-          srcLabel: "American Airlines official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "frontier-personal",
-          label: "Frontier: 18×14×8 in (free on all fares)",
-          in: [18, 14, 8],
-          note: "Includes handles, wheels, and straps; 35 lb cap. Checked at boarding; gate sizers are strict.",
-          src: "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
-          srcLabel: "Frontier official FAQ",
-          verified: "2026-12-04"
-        },
-        {
-          id: "united-personal",
-          label: "United: 17×10×9 in (43×25×22 cm)",
-          in: [17, 10, 9],
-          cm: [43, 25, 22],
-          note: "Must fit under the seat in front of you.",
-          src: "https://www.united.com/en/us/fly/baggage.html",
-          srcLabel: "United official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "ryanair-small",
-          label: "Ryanair (Free): 40×30×20 cm",
-          in: [40 / CM, 30 / CM, 20 / CM],
-          cm: [40, 30, 20],
-          note: "Included free in all fares; must fit under the seat in front of you.",
-          src: "https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy",
-          srcLabel: "Ryanair official policy",
-          verified: "2026-12-04"
-        },
-        {
-          id: "easyjet-small",
-          label: "easyJet (Free): 45×36×20 cm",
-          in: [45 / CM, 36 / CM, 20 / CM],
-          cm: [45, 36, 20],
-          note: "Includes handles and wheels; included free and must fit under the seat.",
-          src: "https://www.easyjet.com/en/help/baggage/cabin-bags",
-          srcLabel: "easyJet official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "ba-personal",
-          label: "British Airways: 40×30×15 cm (16×12×6 in)",
-          in: [16, 12, 6],
-          cm: [40, 30, 15],
-          note: "Must fit under the seat in front of you.",
-          src: "https://www.britishairways.com/content/en/us/information/baggage-essentials",
-          srcLabel: "British Airways official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "lh-personal",
-          label: "Lufthansa: 40×30×15 cm",
-          in: [40 / CM, 30 / CM, 15 / CM],
-          cm: [40, 30, 15],
-          note: "Must fit under the seat in front of you. Only item included on short/medium-haul Economy Basic fares.",
-          src: "https://www.lufthansa.com/ao/en/carry-on-baggage",
-          srcLabel: "Lufthansa official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "eu-min-40-30-15",
-          label: "EU free minimum (from 23 Oct 2027): 40×30×15 cm",
-          in: [40 / CM, 30 / CM, 15 / CM],
-          cm: [40, 30, 15],
-          euMin: true,
-          note: "Regulation (EU) 2026/2202: from 23 Oct 2027, covered flights must carry one personal item up to 40×30×15 cm free. This is a guaranteed minimum, not a maximum; airlines may allow larger items. Until then, airline rules apply.",
-          src: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602202",
-          srcLabel: "EUR-Lex official text",
-          verified: "2026-12-04"
-        }
-      ],
-      checked: [
-        {
-          id: "aa-united-checked",
-          label: "American / United: 62 linear in (158 cm)",
-          linIn: 62,
-          linCm: 158,
-          note: "Total L + W + H including wheels and handles. Standard economy weight limit is 50 lb (23 kg).",
-          src: "https://www.aa.com/web/i18n/travel-info/baggage/checked-baggage-policy.html",
-          srcLabel: "American Airlines official page",
-          verified: "2026-12-04"
-        },
-        {
-          id: "delta-checked",
-          label: "Delta: 62 linear in (157 cm)",
-          linIn: 62,
-          linCm: 157,
-          note: "Delta publishes 62 linear inches (157 cm) and 50 lb (23 kg) for standard checked bags.",
-          src: "https://www.delta.com/us/en/baggage/overview",
-          srcLabel: "Delta Baggage Policy & Fees",
-          verified: "2026-12-04"
-        },
-        {
-          id: "frontier-checked",
-          label: "Frontier: 62 linear in (max 40 lb)",
-          linIn: 62,
-          note: "Length + width + depth including wheels, handles, and straps. Lower 40 lb weight limit; paid add-on.",
-          src: "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
-          srcLabel: "Frontier official FAQ",
-          verified: "2026-12-04"
+          "@type": "Question",
+          "name": "Does the luggage size checker matter which order I type length, width, and height?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Our luggage size checker automatically sorts your three numbers from largest to smallest before comparing them against each airline's sorted maximum dimensions."
+          }
         }
       ]
-    };
-
-    var S = {
-      cat: "carryon",
-      unit: "in",
-      presetId: "delta-united",
-      bagCm: [NaN, NaN, NaN],
-      customLimCm: null,
-      customLinCm: null
-    };
-
-    var hashTimer;
-    var $ = function (id) { return document.getElementById(id); };
-    var bagEls = [$("dim-1"), $("dim-2"), $("dim-3")];
-    var limEls = [$("lim-max"), $("lim-mid"), $("lim-min")];
-    var linEl = $("lim-linear");
-    var desc = function (a) { return a.slice().sort(function (x, y) { return y - x; }); };
-
-    function parse(s) {
-      var n = parseFloat(String(s).trim().replace(/,/g, ".").replace(/[^\d.]/g, ""));
-      return Number.isFinite(n) && n > 0 && n < 1000 ? n : NaN;
     }
-
-    function toCm(n) { return S.unit === "cm" ? n : n * CM; }
-    function fromCm(c) { return S.unit === "cm" ? c : c / CM; }
-    function r1(n) { return Math.round(n * 10) / 10; }
-    function show(c) { return Number.isFinite(c) ? String(r1(fromCm(c))) : ""; }
-
-    function fmt(c) {
-      var i = r1(c / CM);
-      var m = r1(c);
-      return S.unit === "in" ? i + " in (" + m + " cm)" : m + " cm (" + i + " in)";
-    }
-
-    function gap(c) {
-      var v = Math.abs(fromCm(c));
-      return (v < 0.05 ? "<0.1" : r1(v)) + " " + S.unit;
-    }
-
-    function preset() {
-      return PRESETS[S.cat].filter(function (p) { return p.id === S.presetId; })[0] || null;
-    }
-
-    function presetLim(p) {
-      if (S.cat === "checked") {
-        var a = p.linIn * CM;
-        var b = p.linCm || a;
-        return { lin: Math.min(a, b), linLoose: Math.max(a, b) };
-      }
-      var vi = desc(p.in.map(function (v) { return v * CM; }));
-      var vc = p.cm ? desc(p.cm) : vi;
-      return {
-        dims: vi.map(function (v, i) { return Math.min(v, vc[i]); }),
-        loose: vi.map(function (v, i) { return Math.max(v, vc[i]); })
-      };
-    }
-
-    function currentLim() {
-      var p = preset();
-      if (p) return presetLim(p);
-      return S.cat === "checked"
-        ? { lin: S.customLinCm, linLoose: S.customLinCm }
-        : { dims: S.customLimCm ? desc(S.customLimCm) : null };
-    }
-
-    function evaluate(bagS, lim) {
-      if (S.cat === "checked") {
-        var sum = bagS[0] + bagS[1] + bagS[2];
-        var g = lim.lin - sum;
-        var gL = (lim.linLoose || lim.lin) - sum;
-        return { sum: sum, gap: g, gapLoose: gL, status: gL < -EPS ? "bad" : g < NEAR_CM ? "near" : "ok" };
-      }
-      var loose = lim.loose || lim.dims;
-      var gaps = lim.dims.map(function (l, i) { return l - bagS[i]; });
-      var looseGaps = loose.map(function (l, i) { return l - bagS[i]; });
-      var minL = Math.min.apply(null, looseGaps);
-      var min = Math.min.apply(null, gaps);
-      return { gaps: gaps, looseGaps: looseGaps, min: min, minLoose: minL, status: minL < -EPS ? "bad" : min < NEAR_CM ? "near" : "ok" };
-    }
-
-    function unitHint() {
-      var big = Math.max.apply(null, S.bagCm.map(fromCm));
-      if (S.cat === "checked") {
-        if (S.unit === "in" && big > 45) return "These numbers look like centimeters. Tap “cm” above?";
-        if (S.unit === "cm" && big < 35) return "These numbers look like inches. Tap “in” above?";
-      } else if (S.cat === "personal") {
-        if (S.unit === "in" && big > 25) return "These numbers look like centimeters. Tap “cm” above?";
-        if (S.unit === "cm" && big < 22) return "These numbers look like inches. Tap “in” above?";
-      } else {
-        if (S.unit === "in" && big > 32) return "These numbers look like centimeters. Tap “cm” above?";
-        if (S.unit === "cm" && big < 26) return "These numbers look like inches. Tap “in” above?";
-      }
-      return "";
-    }
-
-    function updatePlaceholders() {
-      var ph = S.cat === "checked"
-        ? (S.unit === "in" ? ["27", "20", "11"] : ["68", "50", "28"])
-        : S.cat === "personal"
-          ? (S.unit === "in" ? ["18", "14", "8"] : ["40", "30", "15"])
-          : (S.unit === "in" ? ["22", "14", "9"] : ["55", "40", "23"]);
-      bagEls.forEach(function (el, i) { el.placeholder = ph[i]; });
-    }
-
-    function calculate(focusCompareId) {
-      var box = $("result-box");
-      var t = $("verdict-title");
-      var s = $("verdict-summary");
-      var ul = $("metrics-list");
-      var cmpWrap = $("compare-wrap");
-      var cmp = $("compare-list");
-      ul.textContent = "";
-      cmp.textContent = "";
-
-      if (S.bagCm.some(function (v) { return !Number.isFinite(v); })) {
-        box.className = "result-box";
-        cmpWrap.hidden = true;
-        t.textContent = "Enter your bag's 3 sides";
-        s.textContent = "Any order works. Measure after packing, including wheels and handles.";
-        return syncHash();
-      }
-
-      var bagS = desc(S.bagCm);
-      var lim = currentLim();
-      var ok = S.cat === "checked"
-        ? Number.isFinite(lim.lin) && lim.lin > 0
-        : !!lim.dims && lim.dims.every(function (v) { return Number.isFinite(v) && v > 0; });
-
-      if (!ok) {
-        box.className = "result-box status-warn";
-        cmpWrap.hidden = true;
-        t.textContent = "Enter valid limits";
-        s.textContent = "Pick an airline below or enter positive numbers in Edit limits manually.";
-        return;
-      }
-
-      var r = evaluate(bagS, lim);
-      var p = preset();
-      var items = [];
-
-      if (p && p.euMin) {
-        box.className = "result-box " + (r.status === "bad" ? "status-warn" : "status-ok");
-        t.textContent = r.status === "bad"
-          ? "Larger than the EU guaranteed free size"
-          : "Within the EU guaranteed free size";
-        s.textContent = r.status === "bad"
-          ? "Your airline may still allow it free. Regulation (EU) 2026/2202 only guarantees 40×30×15 cm from 23 Oct 2027."
-          : "From 23 Oct 2027, covered EU flights must accept this free. Before then, your airline's own rule applies.";
-        ["Longest", "Middle", "Shortest"].forEach(function (n, i) {
-          var g = r.gaps[i];
-          var rel = Math.abs(g) <= EPS ? "at limit" : g < 0 ? "larger by " + gap(-g) : "under by " + gap(g);
-          items.push(n + ": " + fmt(bagS[i]) + " vs " + fmt(lim.dims[i]) + " (" + rel + ")");
-        });
-      } else {
-        box.className = "result-box status-" + (r.status === "ok" ? "ok" : r.status === "near" ? "warn" : "bad");
-        if (S.cat === "checked") {
-          if (r.status === "bad") {
-            t.textContent = "Too big — over by " + gap(-r.gapLoose);
-            s.textContent = "Total " + fmt(r.sum) + " vs. limit " + fmt(lim.lin) + ".";
-          } else if (r.status === "near" && r.gap < -EPS) {
-            t.textContent = "Borderline — over by " + gap(-r.gap) + " on one published figure";
-            s.textContent = "This airline's inch and cm limits differ slightly. Total " + fmt(r.sum) + " vs. stricter limit " + fmt(lim.lin) + ".";
-          } else if (Math.abs(r.gap) <= EPS) {
-            t.textContent = "At exact limit — zero margin";
-            s.textContent = "Total " + fmt(r.sum) + " vs. limit " + fmt(lim.lin) + ".";
-          } else if (r.status === "near") {
-            t.textContent = "Fits, only " + gap(r.gap) + " to spare";
-            s.textContent = "Total " + fmt(r.sum) + " vs. limit " + fmt(lim.lin) + ".";
-          } else {
-            t.textContent = "Fits (" + gap(r.gap) + " to spare)";
-            s.textContent = "Total " + fmt(r.sum) + " vs. limit " + fmt(lim.lin) + ".";
-          }
-        } else {
-          if (r.status === "bad") {
-            t.textContent = "Too big — over by " + gap(-r.minLoose);
-            s.textContent = "At least one side exceeds the selected limit.";
-          } else if (r.status === "near" && r.min < -EPS) {
-            t.textContent = "Borderline — over by " + gap(-r.min) + " on one published figure";
-            s.textContent = "This airline's inch and cm limits differ slightly. Sizers may be built to the stricter one.";
-          } else if (Math.abs(r.min) <= EPS) {
-            t.textContent = "At exact limit — zero margin";
-            s.textContent = "Metal gate sizers have zero give. A hard-shell bag right at the limit may not drop in.";
-          } else if (r.status === "near") {
-            t.textContent = "Fits, but only " + gap(r.min) + " to spare";
-            s.textContent = "Metal gate sizers have zero give. A hard-shell bag this close may fail at the gate.";
-          } else {
-            t.textContent = "Fits (" + gap(r.min) + " to spare on tightest side)";
-            s.textContent = "";
-          }
-          ["Longest", "Middle", "Shortest"].forEach(function (n, i) {
-            var g = r.gaps[i];
-            var gL = r.looseGaps[i];
-            var rel;
-            if (gL < -EPS) {
-              rel = "over by " + gap(-gL);
-            } else if (g < -EPS) {
-              rel = "borderline — over stricter figure by " + gap(-g);
-            } else if (Math.abs(g) <= EPS) {
-              rel = "at limit";
-            } else {
-              rel = "under by " + gap(g);
-            }
-            items.push(n + ": " + fmt(bagS[i]) + " vs " + fmt(lim.dims[i]) + " (" + rel + ")");
-          });
-        }
-      }
-
-      var h = unitHint();
-      if (h) items.unshift("⚠ " + h);
-
-      items.forEach(function (txt) {
-        var li = document.createElement("li");
-        li.textContent = txt;
-        ul.appendChild(li);
-      });
-
-      PRESETS[S.cat].forEach(function (q) {
-        var st = evaluate(bagS, presetLim(q)).status;
-        var li = document.createElement("li");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "compare-item-btn";
-        btn.dataset.compareId = q.id;
-        if (q.id === S.presetId) btn.setAttribute("aria-current", "true");
-        var prefix = q.euMin && st === "bad"
-          ? "ℹ "
-          : (st === "bad" ? "✗ " : st === "near" ? "≈ " : "✓ ");
-        var suffix = q.euMin && st === "bad" ? " — larger than guaranteed minimum" : "";
-        btn.textContent = prefix + q.label + suffix;
-        btn.addEventListener("click", function () { applyPreset(q, q.id); });
-        li.appendChild(btn);
-        cmp.appendChild(li);
-      });
-      cmpWrap.hidden = false;
-
-      if (focusCompareId) {
-        var target = cmp.querySelector('[data-compare-id="' + focusCompareId + '"]');
-        if (target) target.focus({ preventScroll: true });
-      }
-
-      syncHash();
-    }
-
-    function renderPresets() {
-      var wrap = $("preset-buttons");
-      var note = $("preset-note");
-      var p = preset();
-      wrap.textContent = "";
-
-      PRESETS[S.cat].forEach(function (q) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "preset-btn" + (q.id === S.presetId ? " selected" : "");
-        b.setAttribute("aria-pressed", String(q.id === S.presetId));
-        b.textContent = q.label;
-        b.addEventListener("click", function () { applyPreset(q); });
-        wrap.appendChild(b);
-      });
-
-      note.textContent = "";
-      if (!p) {
-        note.textContent = "Custom limits active. Verify exact dimensions with your operating airline.";
-        return;
-      }
-      note.appendChild(document.createTextNode(p.note + " "));
-      var a = document.createElement("a");
-      a.href = p.src;
-      a.rel = "nofollow noopener";
-      a.target = "_blank";
-      a.textContent = (p.srcLabel || "Source") + " (checked " + p.verified + ")";
-      note.appendChild(a);
-    }
-
-    function syncFields() {
-      bagEls.forEach(function (el, i) {
-        if (document.activeElement !== el) el.value = show(S.bagCm[i]);
-      });
-      var lim = currentLim();
-      $("std-limits").hidden = S.cat === "checked";
-      $("lin-limits").hidden = S.cat !== "checked";
-      if (S.cat === "checked") {
-        if (document.activeElement !== linEl) linEl.value = show(lim.lin);
-      } else if (lim.dims) {
-        limEls.forEach(function (el, i) {
-          if (document.activeElement !== el) el.value = show(lim.dims[i]);
-        });
-      }
-      updatePlaceholders();
-    }
-
-    function applyPreset(p, focusCompareId) {
-      S.presetId = p.id;
-      S.customLimCm = null;
-      S.customLinCm = null;
-      renderPresets();
-      syncFields();
-      calculate(focusCompareId);
-    }
-
-    function setPressed(sel, key, val) {
-      document.querySelectorAll(sel).forEach(function (b) {
-        var on = b.dataset[key] === val;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-    }
-
-    function setCat(c) {
-      S.cat = c;
-      setPressed("[data-cat]", "cat", c);
-      applyPreset(PRESETS[c][0]);
-    }
-
-    function setUnit(u) {
-      if (u === S.unit) return;
-      S.unit = u;
-      setPressed("[data-unit]", "unit", u);
-      syncFields();
-      calculate();
-    }
-
-    function syncHash() {
-      var ours = /^#c=/.test(location.hash);
-      clearTimeout(hashTimer);
-      if (S.bagCm.some(function (v) { return !Number.isFinite(v); })) {
-        if (ours) {
-          try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-        }
-        return;
-      }
-      var b = S.bagCm.map(function (c) { return r1(fromCm(c)); }).join(",");
-      var h = "#c=" + S.cat + "&u=" + S.unit + "&b=" + b + (S.presetId ? "&p=" + S.presetId : "");
-      hashTimer = setTimeout(function () {
-        try { history.replaceState(null, "", h); } catch (e) {}
-      }, 400);
-    }
-
-    function readHash() {
-      if (!/^#c=/.test(location.hash)) return;
-      var q = {};
-      location.hash.slice(1).split("&").forEach(function (kv) {
-        var a = kv.split("=");
-        if (a[1]) q[a[0]] = decodeURIComponent(a[1]);
-      });
-      if (PRESETS[q.c]) {
-        S.cat = q.c;
-        S.presetId = PRESETS[q.c][0].id;
-      }
-      if (q.u === "cm" || q.u === "in") S.unit = q.u;
-      if (q.p && PRESETS[S.cat].some(function (p) { return p.id === q.p; })) S.presetId = q.p;
-      if (q.b) {
-        var v = q.b.split(",").map(parse);
-        if (v.length === 3 && v.every(Number.isFinite)) S.bagCm = v.map(toCm);
-      }
-    }
-
-    bagEls.forEach(function (el, i) {
-      el.addEventListener("input", function () {
-        S.bagCm[i] = toCm(parse(el.value));
-        calculate();
-      });
-    });
-
-    limEls.forEach(function (el, i) {
-      el.addEventListener("input", function () {
-        if (!S.customLimCm) {
-          S.customLimCm = (currentLim().dims || [NaN, NaN, NaN]).slice();
-        }
-        S.presetId = null;
-        S.customLimCm[i] = toCm(parse(el.value));
-        renderPresets();
-        calculate();
-      });
-    });
-
-    linEl.addEventListener("input", function () {
-      S.presetId = null;
-      S.customLinCm = toCm(parse(linEl.value));
-      renderPresets();
-      calculate();
-    });
-
-    $("clear-btn").addEventListener("click", function () {
-      S.bagCm = [NaN, NaN, NaN];
-      bagEls.forEach(function (el) { el.value = ""; });
-      calculate();
-      bagEls[0].focus();
-    });
-
-    document.querySelectorAll("[data-cat]").forEach(function (b) {
-      b.addEventListener("click", function () { setCat(b.dataset.cat); });
-    });
-
-    document.querySelectorAll("[data-unit]").forEach(function (b) {
-      b.addEventListener("click", function () { setUnit(b.dataset.unit); });
-    });
-
-    readHash();
-    setPressed("[data-cat]", "cat", S.cat);
-    setPressed("[data-unit]", "unit", S.unit);
-    renderPresets();
-    syncFields();
-    calculate();
-  })();
+  ]
+}
   </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          <rect x="4" y="6" width="16" height="14" rx="3"/>
+          <path d="M9 13l2 2 4-4" stroke="#34D399"/>
+        </svg>
+      </span>
+      <span>LuggageSizeCheck</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/" aria-current="page">Carry-On Checker</a>
+      <a href="/personal-item-size">Personal Item</a>
+      <a href="/about">About</a>
+    </nav>
+    <span class="verified-pill"><span class="verified-dot" aria-hidden="true"></span>2026 Rules Verified</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-top">
+    <h1>Luggage Size Checker</h1>
+    <p class="hero-lead">Use this free <strong>luggage size checker</strong> to verify whether your carry-on suitcase, under-seat backpack, or checked trunk meets 2026 US and European airline rules. Type your three exterior measurements in inches or centimeters in any order to see a live 3D sizer fit check.</p>
+  </div>
+
+  
+<section class="workbench" id="lsc-app" data-default-mode="carryon" aria-label="Interactive luggage size checker">
+  <div class="card controls-card">
+    <div class="mode-tabs" role="tablist" aria-label="Baggage category">
+      <button type="button" class="mode-btn" role="tab" data-mode="carryon" aria-selected="true">Carry-On</button>
+      <button type="button" class="mode-btn" role="tab" data-mode="personal" aria-selected="false">Personal Item</button>
+      <button type="button" class="mode-btn" role="tab" data-mode="checked" aria-selected="false">Checked Bag</button>
+    </div>
+
+    <div class="dim-head">
+      <div class="dim-head-label">
+        <span>Your Bag Outer Dimensions</span>
+        <span class="hint-tag">Any order works</span>
+      </div>
+      <div class="unit-toggle" role="group" aria-label="Measurement unit">
+        <button type="button" class="unit-btn active" data-unit="in" aria-pressed="true">in</button>
+        <button type="button" class="unit-btn" data-unit="cm" aria-pressed="false">cm</button>
+      </div>
+    </div>
+
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="inp-h">Height</label>
+        <div class="input-wrap">
+          <input id="inp-h" type="text" inputmode="decimal" autocomplete="off" aria-label="Bag height" value="22" />
+          <span class="input-unit js-unit-label">in</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inp-w">Width</label>
+        <div class="input-wrap">
+          <input id="inp-w" type="text" inputmode="decimal" autocomplete="off" aria-label="Bag width" value="14" />
+          <span class="input-unit js-unit-label">in</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inp-d">Depth</label>
+        <div class="input-wrap">
+          <input id="inp-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Bag depth" value="9" />
+          <span class="input-unit js-unit-label">in</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="typo-alert" id="typo-alert" role="status">
+      <span>Those numbers look like centimeters, not inches.</span>
+      <button type="button" class="typo-btn" id="typo-switch">Switch to cm</button>
+    </div>
+
+    <div class="presets-row" id="presets-wrap"></div>
+
+    <details class="custom-drawer">
+      <summary>+ Compare against a custom airline limit</summary>
+      <div class="custom-grid">
+        <input id="cust-h" type="text" inputmode="decimal" placeholder="Max H" aria-label="Custom max height" />
+        <input id="cust-w" type="text" inputmode="decimal" placeholder="Max W" aria-label="Custom max width" />
+        <input id="cust-d" type="text" inputmode="decimal" placeholder="Max D" aria-label="Custom max depth" />
+      </div>
+    </details>
+
+    <div class="verdict-strip" id="verdict-strip" aria-live="polite">
+      <div>
+        <div class="verdict-main" id="verdict-main">Checking airline compatibility…</div>
+        <div class="verdict-sub" id="verdict-sub">Tap any airline card below to overlay its sizer cage.</div>
+      </div>
+      <div class="verdict-right">
+        <div class="linear-pill" id="linear-val">
+          <strong class="num">45 in · 114.3 cm</strong>
+          <span>Linear Total</span>
+        </div>
+        <button type="button" class="copy-btn" id="copy-summary-btn" title="Copy fit summary to share">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card studio-card" aria-label="Live 3D luggage sizer visualization">
+    <div class="studio-head">
+      <span class="studio-title">Live 3D Sizer Preview</span>
+      <div class="studio-legend">
+        <span><i class="legend-dot" style="background:#0284C7;"></i>Your Bag</span>
+        <span><i class="legend-dot" style="border:2px dashed #10B981;background:transparent;"></i>Airline Limit</span>
+      </div>
+    </div>
+    <div class="studio-svg-wrap">
+      <svg id="studio-svg" viewBox="0 0 430 300" role="img" aria-label="3D proportional suitcase compared against airline sizer cage"></svg>
+    </div>
+    <div class="studio-foot">
+      <div id="studio-target"><strong>Delta Air Lines</strong> · 22 × 14 × 9 in</div>
+      <span class="status-badge pass" id="studio-badge">✓ Fits Sizer</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="compare-heading">
+  <div class="section-bar">
+    <h2 id="compare-heading">2026 Airline Compatibility Results</h2>
+    <div class="filter-bar">
+      <input type="search" id="airline-search" class="search-input" placeholder="Search airline…" aria-label="Filter airlines by name" />
+      <button type="button" class="pill-filter active" data-region="ALL">All</button>
+      <button type="button" class="pill-filter" data-region="US">US</button>
+      <button type="button" class="pill-filter" data-region="EU">Europe &amp; UK</button>
+      <label class="toggle-fit">
+        <input type="checkbox" id="only-fit-box" />
+        <span>Fits only</span>
+      </label>
+    </div>
+  </div>
+  <div class="airlines-grid" id="airlines-grid"></div>
+</section>
+
+
+  <section class="next-steps" aria-label="Related tools and methodology">
+    <a class="next-card" href="/personal-item-size">
+      <div>
+        <strong>Bringing a Backpack or Tote?</strong>
+        <span>Open our dedicated Personal Item Size Checker for strict under-seat rules (United, Frontier, Ryanair, easyJet).</span>
+      </div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="next-card" href="/about">
+      <div>
+        <strong>How We Verify 2026 Airline Dimensions</strong>
+        <span>Read our strict-vs-lenient dual-unit rounding method, privacy-first browser processing, and rule correction contact.</span>
+      </div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <div class="editorial">
+    <article class="content-card">
+      <h2>How to Use This Luggage Size Checker Before You Pack</h2>
+      <p>Checking bag dimensions at home takes thirty seconds and can save you $65 to $100 in surprise gate-check penalties. Unlike rigid tables that force you to guess which side counts as length or width, this <strong>luggage size checker</strong> accepts your three measurements in any sequence and sorts them automatically before evaluating every carrier.</p>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <strong>Select Your Bag Category</strong>
+          <p>Switch between Carry-On, Personal Item, or Checked Bag at the top of the tool. Each tab loads verified 2026 limits and adapts the 3D sizer silhouette.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <strong>Measure Packed Exterior Sides</strong>
+          <p>Enter height, width, and depth in inches or centimeters. Always measure from the floor across the rollers up to the retracted top grab grip.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <strong>Inspect 3D Fit &amp; Exact Margins</strong>
+          <p>Tap any airline card to overlay its metal sizer cage around your suitcase in 3D, revealing exact per-side clearance or overflow in your chosen unit.</p>
+        </div>
+      </div>
+      <p>If your flight is on a regional or international carrier not listed in the main grid, expand the custom limit drawer directly inside the <strong>luggage size checker</strong> to test your suitcase against any airline's published numbers without leaving the page.</p>
+    </article>
+
+    <article class="content-card" id="how-to-measure">
+      <h2>How to Measure Your Suitcase Properly (Wheels, Grips &amp; Bulge)</h2>
+      <p>The number one reason travelers get stopped at boarding is trusting a retail product tag instead of measuring the packed bag. Retailers frequently market a suitcase as a "20-inch cabin roller" by measuring only the hard interior compartment, ignoring the caster wheels and molded top carry loop that add 1.5 to 2.5 inches to the true exterior height.</p>
+
+      <figure class="diagram-figure">
+        <img src="/luggage-measurement-guide.svg" width="820" height="380" loading="lazy" alt="Luggage size checker measurement diagram showing how to measure suitcase height from floor across spinner wheels, width across side grips, and packed depth" />
+        <figcaption>Always measure your fully packed bag at its widest protruding points—casters, side grab loops, and expanded front pockets all count inside airport sizer cages.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Stand the suitcase upright on a hard floor:</strong> Place a hardcover book flat across the top retracted grab grip and measure straight down to the floor so caster height is fully captured.</li>
+        <li><strong>Measure after packing, never empty:</strong> Soft-sided nylon rollers and fabric duffels easily bow outward by 1 to 2 inches once packed with shoes or laptops. Unzipping a 2-inch expansion gusset almost always pushes a compliant carry-on past airline depth limits.</li>
+        <li><strong>Check width at the widest side protrusion:</strong> Include side carry grips, protective corner bumpers, and plastic side studs when taking the horizontal measurement.</li>
+        <li><strong>Calculate linear dimensions for checked luggage:</strong> For bags going into the cargo hold, add exterior height + width + depth. Most major US and European carriers enforce a 62 linear inch (158 cm) ceiling before oversize charges apply.</li>
+      </ul>
+    </article>
+
+    <article class="content-card" id="airline-chart">
+      <h2>2026 Airline Carry-On, Personal Item &amp; Checked Bag Limits</h2>
+      <p>Every dimension in our <strong>luggage size checker</strong> is audited directly against official carrier baggage policy pages. Because airlines update fare bundles and fleet rules periodically—for example, Ryanair expanded its free small under-seat bag to 40 × 30 × 20 cm, while Spirit Airlines ceased operations in May 2026—relying on outdated blog charts creates expensive gate surprises. Use the summary reference table below to scan major US and European limits side by side:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Airline</th>
+              <th>Carry-On Size</th>
+              <th>Personal Item</th>
+              <th>Checked Linear Limit</th>
+              <th>Key Weight / Fare Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Delta Air Lines</strong></td>
+              <td class="num">22 × 14 × 9 in<br><small>56 × 35 × 23 cm</small></td>
+              <td>Under-seat fit<br><small>No fixed numeric cap</small></td>
+              <td class="num">62 in / 157 cm</td>
+              <td>50 lbs (23 kg) checked; Basic Economy includes carry-on</td>
+            </tr>
+            <tr>
+              <td><strong>American Airlines</strong></td>
+              <td class="num">22 × 14 × 9 in<br><small>56 × 36 × 23 cm</small></td>
+              <td class="num">18 × 14 × 8 in<br><small>45 × 35 × 20 cm</small></td>
+              <td class="num">62 in / 158 cm</td>
+              <td>50 lbs (23 kg) checked; no US cabin weight cap</td>
+            </tr>
+            <tr>
+              <td><strong>United Airlines</strong></td>
+              <td class="num">22 × 14 × 9 in<br><small>56 × 35 × 23 cm</small></td>
+              <td class="num">17 × 10 × 9 in<br><small>43 × 25 × 22 cm</small></td>
+              <td class="num">62 in / 158 cm</td>
+              <td>Basic Economy excludes carry-on on most US routes</td>
+            </tr>
+            <tr>
+              <td><strong>Southwest Airlines</strong></td>
+              <td class="num">24 × 16 × 10 in</td>
+              <td>Under-seat fit<br><small>No fixed numeric cap</small></td>
+              <td class="num">62 linear in</td>
+              <td>Published in inches; 50 lbs standard checked max</td>
+            </tr>
+            <tr>
+              <td><strong>Frontier Airlines</strong></td>
+              <td class="num">24 × 16 × 10 in</td>
+              <td class="num">18 × 14 × 8 in</td>
+              <td class="num">62 linear in</td>
+              <td>Paid carry-on (35 lb max); checked capped at 40 lbs</td>
+            </tr>
+            <tr>
+              <td><strong>Ryanair</strong></td>
+              <td class="num">55 × 40 × 20 cm<br><small>Priority cabin (10 kg)</small></td>
+              <td class="num">40 × 30 × 20 cm<br><small>Free small bag</small></td>
+              <td>Varies by bag tier</td>
+              <td>Strict metal gate sizer; 20 cm depth rejects 9 in rollers</td>
+            </tr>
+            <tr>
+              <td><strong>easyJet</strong></td>
+              <td class="num">56 × 45 × 25 cm<br><small>Large cabin (15 kg)</small></td>
+              <td class="num">45 × 36 × 20 cm<br><small>Free under-seat</small></td>
+              <td>Total up to 275 cm</td>
+              <td>Standard ticket includes free under-seat bag only</td>
+            </tr>
+            <tr>
+              <td><strong>British Airways</strong></td>
+              <td class="num">56 × 45 × 25 cm<br><small>22 × 18 × 10 in</small></td>
+              <td class="num">40 × 30 × 15 cm<br><small>16 × 12 × 6 in</small></td>
+              <td class="num">90 × 75 × 43 cm</td>
+              <td>Generous 23 kg (51 lb) cabin weight allowance</td>
+            </tr>
+            <tr>
+              <td><strong>Lufthansa</strong></td>
+              <td class="num">55 × 40 × 23 cm</td>
+              <td class="num">40 × 30 × 15 cm</td>
+              <td class="num">158 cm linear</td>
+              <td>Strict 8 kg (17.6 lb) cabin carry-on weight limit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Traveling light with only a backpack or laptop bag? Visit our dedicated <a href="/personal-item-size">Personal Item Size Checker</a> for a focused breakdown of under-seat limits and how the EU Regulation (EU) 2026/2202 baseline works.</p>
+    </article>
+
+    <article class="content-card">
+      <h2>Why Bags Fail Gate Sizers: Hard-Shell Traps &amp; Metric Rounding</h2>
+      <h3>1. Hard-shell polycarbonate vs. soft-sided backpacks</h3>
+      <p>A rigid polycarbonate spinner has zero compression margin. If an airline gate box measures 20 cm deep and your hard case measures 22.8 cm (9 inches), it physically cannot enter the frame regardless of how lightly you packed it. Soft-sided backpacks and duffels packed to 80% capacity can often flex by an inch to pass a sizer smoothly, making them far safer on strict budget carriers like Ryanair, easyJet, and Frontier.</p>
+
+      <h3>2. The US-to-Europe metric rounding trap</h3>
+      <p>Many travelers run into confusion when an airline publishes both inches and centimeters that do not convert identically. For example, 22 inches equals 55.88 cm, while 56 cm equals 22.05 inches; Delta's 14 inches equals 35.56 cm, yet its metric table prints 35 cm. Rather than flipping your verdict unpredictably when you toggle units, this <strong>luggage size checker</strong> evaluates both published figures simultaneously and flags a clear amber <strong>Borderline</strong> warning whenever your bag sits inside that tiny rounding gap.</p>
+
+      <h3>3. Transatlantic connections &amp; hidden weight caps</h3>
+      <p>Even when a US 22 × 14 × 9 in carry-on fits overhead bins on your outbound transatlantic flight, your connecting European flight on Lufthansa or Ryanair may enforce a 55 cm height cap or an 8 kg to 10 kg cabin weight limit. Running your bag through a reliable <strong>luggage size checker</strong> against every carrier on your itinerary—not just the first airline—prevents unexpected check-in fees mid-trip.</p>
+    </article>
+
+    <article class="content-card" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Are wheels included in airline luggage measurements for Ryanair and US airlines?</summary>
+          <p>Yes. Almost every commercial airline—including Ryanair, easyJet, Lufthansa, Delta, American, United, Southwest, and Frontier—measures total external size from the bottom of the spinner wheels to the top of the retracted handle. If your casters stick out past the gate sizer frame, staff can require you to gate-check the suitcase for a fee.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does a 22 × 14 × 9 in bag sometimes fail European metric limits?</summary>
+          <p>Converted to centimeters, 22 × 14 × 9 inches is 55.9 × 35.6 × 22.9 cm. European carriers like Lufthansa cap height at 55 cm (21.65 in), while Ryanair Priority caps depth at 20 cm (7.87 in). That 1 to 3 cm difference is enough to fail a rigid European gate sizer.</p>
+        </details>
+        <details class="faq-item">
+          <summary>If my bag passes this luggage size checker, is it guaranteed free to bring aboard?</summary>
+          <p>Size compliance is only one half of airline boarding rules. You must also verify your fare bundle—for instance, United Basic Economy (on most domestic routes) and standard Ryanair or easyJet fares include only a free under-seat personal item—and confirm that your packed bag stays within any cabin weight allowance.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between carry-on size and personal item size?</summary>
+          <p>A carry-on suitcase goes into the overhead compartment (commonly around 22 × 14 × 9 in or 55 × 40 × 20–23 cm), whereas a personal item is a smaller backpack, briefcase, or tote that must slide completely underneath the seat in front of you. You can test compact under-seat bags directly in our <a href="/personal-item-size">Personal Item Size Checker</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do checked luggage linear dimensions (62 in / 158 cm) work?</summary>
+          <p>Switch the calculator tab at the top of this <strong>luggage size checker</strong> to "Checked Bag" and enter your three sides. The tool adds height + width + depth automatically. Most full-service airlines cap standard checked bags at 62 linear inches (158 cm, or 157 cm on Delta) and 50 lbs (23 kg), while Frontier enforces a tighter 40 lb weight limit.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When does the EU 40 × 30 × 15 cm free personal item regulation take effect?</summary>
+          <p>Under Regulation (EU) 2026/2202, the statutory EU minimum free under-seat personal item standard of 40 × 30 × 15 cm applies starting October 23, 2027. Before that date, each European airline continues to enforce its own published policy (for example, Ryanair at 40 × 30 × 20 cm and easyJet at 45 × 36 × 20 cm).</p>
+        </details>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          <rect x="4" y="6" width="16" height="14" rx="3"/>
+          <path d="M9 13l2 2 4-4" stroke="#34D399"/>
+        </svg>
+      </span>
+      <span>LuggageSizeCheck.com</span>
+    </a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/">Luggage Size Checker</a>
+      <a href="/personal-item-size">Personal Item Size</a>
+      <a href="/about">About &amp; Contact</a>
+      <a href="/about#methodology">Verification Method</a>
+    </nav>
+    <p class="footer-note">Airline baggage rules verified December 2026 from official carrier policy pages. Independent travel utility—not affiliated with any airline. Always confirm your ticket fare class and weight limits before departure.</p>
+  </div>
+</footer>
+<script src="/app.js" defer></script>
 </body>
 </html>
-
