@@ -1,30 +1,30 @@
 # LuggageSizeCheck.com
 
-> Free, no-signup browser-based luggage size checker and airline baggage allowance comparison tool. Compares exterior bag dimensions (height, width, depth in inches or centimeters) against verified US and European airline carry-on, personal item, and checked bag limits.
+> Free, no-signup browser-based luggage size checker and airline baggage allowance comparison tool. Compares exterior bag dimensions (height, width, depth in inches or centimeters) and optional weight against US and European airline carry-on, personal item, and checked bag limits.
 
 ## Core Capabilities & Methodology
-- **Instant Multi-Airline Comparison**: Enter suitcase or backpack height, width, and depth in any order (in or cm) to check fit across major US and European carriers side by side.
-- **Dual-Unit Boundary Accuracy**: Evaluates both inches and centimeters simultaneously using strict (`Math.min`) and lenient (`Math.max`) conversion thresholds so switching display units never flips a bag's pass/borderline/over-limit status.
-- **Real-World Measurement Standard**: Designed around exterior packed dimensions including wheels, resting handles, and soft-bag bulge—matching physical airport sizer cages.
-- **Fare-Tier Awareness**: Distinguishes restrictive basic fares from standard cabin allowances (e.g., United Basic Economy personal-item-only rules, Lufthansa short/medium-haul Economy Basic limits, and Ryanair free small bag vs. Priority cabin bag).
+- **Instant Multi-Airline Comparison**: Enter suitcase or backpack height, width, and depth in any order (in or cm) to sort sides automatically and check fit across major US and European carriers side by side.
+- **Live Visual Suitcase Preview**: Renders a proportional 3D-style bag diagram with total linear dimensions (`L + W + H`) and unit conversion between `in / lb` and `cm / kg`.
+- **Real-World Measurement Standard**: Designed around exterior packed dimensions including wheels, resting handles, and outer pockets—matching physical airport sizer cages.
+- **Fare-Tier & Strictness Awareness**: Highlights enforcement strictness and fare restrictions (such as United Basic Economy personal-item-only rules, Ryanair free small bag vs. Priority cabin bag, and cabin weight caps).
 - **Privacy-First Local Execution**: Runs 100% client-side in the browser with zero account registration and no user data uploaded.
 
 ## Core Pages
-- [Luggage Size Checker (Home)](https://luggagesizecheck.com/): Interactive carry-on, personal item, and checked bag dimension calculator with side-by-side airline comparison, visual size preview, and custom airline limits.
+- [Luggage Size Checker (Home)](https://luggagesizecheck.com/): Interactive carry-on, personal item, and checked bag dimension calculator with live visual preview and side-by-side airline comparison.
 - [Personal Item Size Checker](https://luggagesizecheck.com/personal-item-size): Under-seat personal item dimension checker and US/EU airline size comparison.
-- [About & Verification Methodology](https://luggagesizecheck.com/about): How airline dimensions are verified against official carrier policies, unit-conversion methodology, privacy practices, and contact details.
 
-## Verified Airline Reference Snapshot (2026)
-- **United Airlines**: Carry-on `22 × 14 × 9 in` (`56 × 35 × 23 cm`; most Basic Economy tickets allow personal item only); Personal item `17 × 10 × 9 in` (`43 × 25 × 22 cm`); Checked `62 linear in` (`158 cm`).
-- **Delta Air Lines**: Carry-on `22 × 14 × 9 in` (`56 × 35 × 23 cm`); Checked `62 linear in` (`157 cm`), `50 lbs` (`23 kg`).
-- **American Airlines**: Carry-on `22 × 14 × 9 in` (`56 × 36 × 23 cm`); Personal item `18 × 14 × 8 in` (`45 × 35 × 20 cm`); Checked `62 linear in` (`158 cm`), `50 lbs` (`23 kg`).
-- **Southwest Airlines**: Carry-on `24 × 16 × 10 in` (including wheels, handles, and attachments).
-- **Frontier Airlines**: Personal item `18 × 14 × 8 in` (`35 lb`); Carry-on `24 × 16 × 10 in` (`35 lb`); Checked `62 linear in` (`40 lb`).
-- **Ryanair**: Free small bag `40 × 30 × 20 cm`; Priority & 2 Cabin Bags `55 × 40 × 20 cm` (`10 kg`).
-- **easyJet**: Free small cabin bag `45 × 36 × 20 cm`; Large cabin bag `56 × 45 × 25 cm` (including wheels and handles).
-- **Lufthansa**: Short/medium-haul Economy Basic personal item `40 × 30 × 15 cm` (eligible fares include `55 × 40 × 23 cm`, `8 kg` carry-on).
-- **British Airways**: Personal item `40 × 30 × 15 cm` (`16 × 12 × 6 in`); Cabin bag `56 × 45 × 25 cm` (`22 × 18 × 10 in`).
+## Verified Airline Reference Snapshot (Dec 2026)
+- **United Airlines (UA)**: Carry-on `22 × 14 × 9 in` (`56 × 35 × 23 cm`; most Basic Economy routes allow personal item only); Personal item `17 × 10 × 9 in` (`43 × 25 × 22 cm`); Checked `62 linear in` (`158 cm`), `50 lb` (`23 kg`).
+- **Delta Air Lines (DL)**: Carry-on `22 × 14 × 9 in` (`56 × 35 × 23 cm`); Checked `62 linear in` (`157 cm`), `50 lb` (`23 kg`).
+- **American Airlines (AA)**: Carry-on `22 × 14 × 9 in` (`56 × 36 × 23 cm`); Personal item `18 × 14 × 8 in` (`45 × 35 × 20 cm`); Checked `62 linear in` (`158 cm`), `50 lb` (`23 kg`).
+- **Southwest Airlines (WN)**: Carry-on `24 × 16 × 10 in` (including wheels, handles, and attachments); Checked `62 linear in` (`158 cm`), `50 lb` (`23 kg`).
+- **Frontier Airlines (F9)**: Personal item `18 × 14 × 8 in` (`35 lb`); Carry-on `24 × 16 × 10 in` (`35 lb`, paid add-on on most fares); Checked `62 linear in` (`40 lb`).
+- **Ryanair (FR)**: Free small bag `40 × 30 × 20 cm`; Priority & 2 Cabin Bags `55 × 40 × 20 cm` (`10 kg`).
+- **easyJet (U2)**: Free small cabin bag `45 × 36 × 20 cm`; Large cabin bag `56 × 45 × 25 cm` (including wheels and handles).
+- **Lufthansa (LH)**: Carry-on `55 × 40 × 23 cm` (`8 kg`); Short/medium-haul Economy Basic personal item `40 × 30 × 15 cm` (verified Dec 2026).
+- **British Airways (BA)**: Personal item `40 × 30 × 15 cm` (`16 × 12 × 6 in`); Cabin bag `56 × 45 × 25 cm` (`22 × 18 × 10 in`), `23 kg`.
 - **EU Passenger Rule Note**: Regulation (EU) 2026/2202 establishes a baseline `40 × 30 × 15 cm` free personal item standard taking effect on October 23, 2027; individual airline policies apply until then.
 
 ## Disclaimer
 - Independent informational tool not affiliated with any airline. Baggage rules vary by ticket class, route, and aircraft—always verify final limits with your operating carrier before departure.
+
