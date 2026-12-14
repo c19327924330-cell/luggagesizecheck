@@ -53,7 +53,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Free luggage size checker for carry-on, personal item, and checked bags with live 3D airline sizer preview in inches and centimeters.",
+      "description": "Free luggage size checker for carry-on, personal item, and checked bags across 34 verified global airlines with live 3D airline sizer preview, optional weight check, and soft-bag flex in inches and centimeters.",
       "publisher": {
         "@id": "https://luggagesizecheck.com/#organization"
       }
@@ -141,14 +141,13 @@
 <main class="wrap">
   <div class="hero-top">
     <h1>Luggage Size Checker</h1>
-    <p class="hero-lead">Use this free <strong>luggage size checker</strong> to verify whether your carry-on suitcase, under-seat backpack, or checked trunk meets 2026 US and European airline rules. Type your three exterior measurements in inches or centimeters in any order to see a live 3D sizer fit check.</p>
+    <p class="hero-lead">Use this free <strong>luggage size checker</strong> to verify whether your carry-on suitcase, under-seat backpack, or checked trunk meets 2026 rules across 34 verified global airlines. Type your three exterior measurements in inches or centimeters in any order—plus optional weight—to see a live 3D sizer fit check.</p>
   </div>
 
-  
 <section class="workbench" id="lsc-app" data-default-mode="carryon" aria-label="Interactive luggage size checker">
   <div class="card controls-card">
     <div class="mode-tabs" role="tablist" aria-label="Baggage category">
-      <button type="button" class="mode-btn" role="tab" data-mode="carryon" aria-selected="true">Carry-On</button>
+      <button type="button" class="mode-btn active" role="tab" data-mode="carryon" aria-selected="true">Carry-On</button>
       <button type="button" class="mode-btn" role="tab" data-mode="personal" aria-selected="false">Personal Item</button>
       <button type="button" class="mode-btn" role="tab" data-mode="checked" aria-selected="false">Checked Bag</button>
     </div>
@@ -191,6 +190,24 @@
     <div class="typo-alert" id="typo-alert" role="status">
       <span>Those numbers look like centimeters, not inches.</span>
       <button type="button" class="typo-btn" id="typo-switch">Switch to cm</button>
+    </div>
+
+    <div class="extra-controls-row">
+      <label class="wt-field" for="inp-wt">
+        <span>Weight (optional)</span>
+        <span class="wt-input-wrap">
+          <input id="inp-wt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15" aria-label="Optional bag weight" />
+          <span class="wt-unit-lbl js-wt-unit">lb</span>
+        </span>
+      </label>
+      <label class="flex-toggle" title="Allow 1.5 cm / 0.6 in compression for soft backpacks or duffels">
+        <input type="checkbox" id="soft-flex-box" />
+        <span>Soft bag flex (+1.5 cm)</span>
+      </label>
+    </div>
+
+    <div class="model-row">
+      <select id="model-select" class="model-select" aria-label="Pick a popular luggage or backpack model"><option value="">Pick a popular suitcase or backpack preset…</option></select>
     </div>
 
     <div class="presets-row" id="presets-wrap"></div>
@@ -239,12 +256,13 @@
 
 <section aria-labelledby="compare-heading">
   <div class="section-bar">
-    <h2 id="compare-heading">2026 Airline Compatibility Results</h2>
+    <h2 id="compare-heading">2026 Airline Compatibility Results (34 Verified Airlines)</h2>
     <div class="filter-bar">
       <input type="search" id="airline-search" class="search-input" placeholder="Search airline…" aria-label="Filter airlines by name" />
-      <button type="button" class="pill-filter active" data-region="ALL">All</button>
-      <button type="button" class="pill-filter" data-region="US">US</button>
+      <button type="button" class="pill-filter active" data-region="ALL">All (34)</button>
+      <button type="button" class="pill-filter" data-region="NA">North America</button>
       <button type="button" class="pill-filter" data-region="EU">Europe &amp; UK</button>
+      <button type="button" class="pill-filter" data-region="APAC">Asia-Pacific &amp; ME</button>
       <label class="toggle-fit">
         <input type="checkbox" id="only-fit-box" />
         <span>Fits only</span>
@@ -253,7 +271,6 @@
   </div>
   <div class="airlines-grid" id="airlines-grid"></div>
 </section>
-
 
   <section class="next-steps" aria-label="Related tools and methodology">
     <a class="next-card" href="/personal-item-size">
@@ -285,7 +302,7 @@
         <div class="step-box">
           <span class="step-num">2</span>
           <strong>Measure Packed Exterior Sides</strong>
-          <p>Enter height, width, and depth in inches or centimeters. Always measure from the floor across the rollers up to the retracted top grab grip.</p>
+          <p>Enter height, width, and depth in inches or centimeters (plus optional weight). Always measure from the floor across the rollers up to the retracted top grab grip.</p>
         </div>
         <div class="step-box">
           <span class="step-num">3</span>
@@ -315,7 +332,7 @@
 
     <article class="content-card" id="airline-chart">
       <h2>2026 Airline Carry-On, Personal Item &amp; Checked Bag Limits</h2>
-      <p>Every dimension in our <strong>luggage size checker</strong> is audited directly against official carrier baggage policy pages. Because airlines update fare bundles and fleet rules periodically—for example, Ryanair expanded its free small under-seat bag to 40 × 30 × 20 cm, while Spirit Airlines ceased operations in May 2026—relying on outdated blog charts creates expensive gate surprises. Use the summary reference table below to scan major US and European limits side by side:</p>
+      <p>Every dimension in our <strong>luggage size checker</strong> is audited directly against official carrier baggage policy pages (last audited December 2026). Because airlines update fare bundles and fleet rules periodically—for example, Ryanair expanded its free small under-seat bag to 40 × 30 × 20 cm, while Spirit Airlines ceased operations in May 2026—relying on outdated blog charts creates expensive gate surprises. Use the summary reference table below to scan major global airline limits side by side:</p>
 
       <div class="table-wrap">
         <table>
@@ -326,6 +343,7 @@
               <th>Personal Item</th>
               <th>Checked Linear Limit</th>
               <th>Key Weight / Fare Note</th>
+              <th>Official Source</th>
             </tr>
           </thead>
           <tbody>
@@ -335,6 +353,7 @@
               <td>Under-seat fit<br><small>No fixed numeric cap</small></td>
               <td class="num">62 in / 157 cm</td>
               <td>50 lbs (23 kg) checked; Basic Economy includes carry-on</td>
+              <td><a href="https://www.delta.com/us/en/baggage/carry-on-baggage" target="_blank" rel="noopener noreferrer">Delta Policy</a></td>
             </tr>
             <tr>
               <td><strong>American Airlines</strong></td>
@@ -342,6 +361,7 @@
               <td class="num">18 × 14 × 8 in<br><small>45 × 35 × 20 cm</small></td>
               <td class="num">62 in / 158 cm</td>
               <td>50 lbs (23 kg) checked; no US cabin weight cap</td>
+              <td><a href="https://www.aa.com/web/i18n/travel-info/baggage/carry-on-baggage.html" target="_blank" rel="noopener noreferrer">AA Policy</a></td>
             </tr>
             <tr>
               <td><strong>United Airlines</strong></td>
@@ -349,6 +369,7 @@
               <td class="num">17 × 10 × 9 in<br><small>43 × 25 × 22 cm</small></td>
               <td class="num">62 in / 158 cm</td>
               <td>Basic Economy excludes carry-on on most US routes</td>
+              <td><a href="https://www.united.com/en/us/fly/baggage.html" target="_blank" rel="noopener noreferrer">United Policy</a></td>
             </tr>
             <tr>
               <td><strong>Southwest Airlines</strong></td>
@@ -356,6 +377,7 @@
               <td>Under-seat fit<br><small>No fixed numeric cap</small></td>
               <td class="num">62 linear in</td>
               <td>Published in inches; 50 lbs standard checked max</td>
+              <td><a href="https://support.southwest.com/helpcenter/article/carryon-baggage-policy" target="_blank" rel="noopener noreferrer">Southwest Policy</a></td>
             </tr>
             <tr>
               <td><strong>Frontier Airlines</strong></td>
@@ -363,6 +385,15 @@
               <td class="num">18 × 14 × 8 in</td>
               <td class="num">62 linear in</td>
               <td>Paid carry-on (35 lb max); checked capped at 40 lbs</td>
+              <td><a href="https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags" target="_blank" rel="noopener noreferrer">Frontier Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Air Canada</strong></td>
+              <td class="num">55 × 40 × 23 cm<br><small>21.5 × 15.5 × 9 in</small></td>
+              <td class="num">43 × 33 × 16 cm<br><small>17 × 13 × 6 in</small></td>
+              <td class="num">158 cm / 62 in</td>
+              <td>No carry-on weight cap; 23 kg (50 lb) standard checked</td>
+              <td><a href="https://www.aircanada.com/ca/en/aco/home/plan/baggage/carry-on.html" target="_blank" rel="noopener noreferrer">Air Canada Policy</a></td>
             </tr>
             <tr>
               <td><strong>Ryanair</strong></td>
@@ -370,6 +401,7 @@
               <td class="num">40 × 30 × 20 cm<br><small>Free small bag</small></td>
               <td>Varies by bag tier</td>
               <td>Strict metal gate sizer; 20 cm depth rejects 9 in rollers</td>
+              <td><a href="https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy" target="_blank" rel="noopener noreferrer">Ryanair Policy</a></td>
             </tr>
             <tr>
               <td><strong>easyJet</strong></td>
@@ -377,6 +409,7 @@
               <td class="num">45 × 36 × 20 cm<br><small>Free under-seat</small></td>
               <td>Total up to 275 cm</td>
               <td>Standard ticket includes free under-seat bag only</td>
+              <td><a href="https://www.easyjet.com/en/help/baggage/cabin-bags" target="_blank" rel="noopener noreferrer">easyJet Policy</a></td>
             </tr>
             <tr>
               <td><strong>British Airways</strong></td>
@@ -384,6 +417,7 @@
               <td class="num">40 × 30 × 15 cm<br><small>16 × 12 × 6 in</small></td>
               <td class="num">90 × 75 × 43 cm</td>
               <td>Generous 23 kg (51 lb) cabin weight allowance</td>
+              <td><a href="https://www.britishairways.com/content/en/us/information/baggage-essentials" target="_blank" rel="noopener noreferrer">BA Policy</a></td>
             </tr>
             <tr>
               <td><strong>Lufthansa</strong></td>
@@ -391,6 +425,39 @@
               <td class="num">40 × 30 × 15 cm</td>
               <td class="num">158 cm linear</td>
               <td>Strict 8 kg (17.6 lb) cabin carry-on weight limit</td>
+              <td><a href="https://www.lufthansa.com/us/en/carry-on-baggage" target="_blank" rel="noopener noreferrer">Lufthansa Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Air France / KLM</strong></td>
+              <td class="num">55 × 35 × 25 cm</td>
+              <td class="num">40 × 30 × 15 cm</td>
+              <td class="num">158 cm linear</td>
+              <td>12 kg combined cabin cap; Basic excludes overhead bag</td>
+              <td><a href="https://www.klm.com/information/baggage/hand-baggage-allowance" target="_blank" rel="noopener noreferrer">KLM Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Emirates</strong></td>
+              <td class="num">55 × 38 × 22 cm</td>
+              <td>Counted in Economy</td>
+              <td class="num">150 cm (Piece Concept)</td>
+              <td>Strict 7 kg Economy cabin limit; 150 cm Piece checked cap</td>
+              <td><a href="https://www.emirates.com/english/before-you-fly/baggage/cabin-baggage-rules/" target="_blank" rel="noopener noreferrer">Emirates Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Qatar Airways</strong></td>
+              <td class="num">50 × 37 × 25 cm<br><small>20 × 15 × 10 in</small></td>
+              <td>Small purse/briefcase</td>
+              <td class="num">158 cm (Americas/Africa)</td>
+              <td>Strict 7 kg (15 lb) &amp; 50 cm height limit in Economy</td>
+              <td><a href="https://www.qatarairways.com/en/baggage/allowance.html" target="_blank" rel="noopener noreferrer">Qatar Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>ANA (All Nippon)</strong></td>
+              <td class="num">55 × 40 × 25 cm<br><small>Sum ≤ 115 cm</small></td>
+              <td class="num">40 × 30 × 20 cm</td>
+              <td class="num">158 cm linear</td>
+              <td>10 kg combined cabin cap; dual side + 115 cm sum check</td>
+              <td><a href="https://www.ana.co.jp/en/us/travel-information/baggage-information/carry-on/" target="_blank" rel="noopener noreferrer">ANA Policy</a></td>
             </tr>
           </tbody>
         </table>
@@ -435,7 +502,7 @@
         </details>
         <details class="faq-item">
           <summary>When does the EU 40 × 30 × 15 cm free personal item regulation take effect?</summary>
-          <p>Under Regulation (EU) 2026/2202, the statutory EU minimum free under-seat personal item standard of 40 × 30 × 15 cm applies starting October 23, 2027. Before that date, each European airline continues to enforce its own published policy (for example, Ryanair at 40 × 30 × 20 cm and easyJet at 45 × 36 × 20 cm).</p>
+          <p>Under <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602202" target="_blank" rel="noopener noreferrer">Regulation (EU) 2026/2202</a>, the statutory EU minimum free under-seat personal item standard of 40 × 30 × 15 cm applies starting October 23, 2027. Before that date, each European airline continues to enforce its own published policy (for example, Ryanair at 40 × 30 × 20 cm and easyJet at 45 × 36 × 20 cm).</p>
         </details>
       </div>
     </article>
