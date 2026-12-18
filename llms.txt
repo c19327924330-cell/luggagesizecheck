@@ -1,30 +1,17 @@
 # LuggageSizeCheck.com
 
-> Free, no-signup browser-based luggage size checker and airline baggage allowance comparison tool. Compares exterior bag dimensions (height, width, depth in inches or centimeters) and optional weight against US and European airline carry-on, personal item, and checked bag limits.
+> Free, no-signup browser-based luggage size and weight checker covering 171 active global airlines across North America, Europe, Asia, Middle East, Oceania, South America, and Africa. Compares carry-on suitcases, under-seat personal items, and checked bags in inches/lb or cm/kg with a visual blueprint overlay comparator and multi-airline trip checker.
 
-## Core Capabilities & Methodology
-- **Instant Multi-Airline Comparison**: Enter suitcase or backpack height, width, and depth in any order (in or cm) to sort sides automatically and check fit across major US and European carriers side by side.
-- **Live Visual Suitcase Preview**: Renders a proportional 3D-style bag diagram with total linear dimensions (`L + W + H`) and unit conversion between `in / lb` and `cm / kg`.
-- **Real-World Measurement Standard**: Designed around exterior packed dimensions including wheels, resting handles, and outer pockets—matching physical airport sizer cages.
-- **Fare-Tier & Strictness Awareness**: Highlights enforcement strictness and fare restrictions (such as United Basic Economy personal-item-only rules, Ryanair free small bag vs. Priority cabin bag, and cabin weight caps).
-- **Privacy-First Local Execution**: Runs 100% client-side in the browser with zero account registration and no user data uploaded.
+## Live Pages
+- [Luggage Size Checker (Home)](https://luggagesizecheck.com/): Interactive carry-on, personal item, and checked bag size & weight checker across 171 global airlines with Overlay / Side-by-Side visual comparison.
+- [Personal Item Size Checker](https://luggagesizecheck.com/personal-item-size): Dedicated under-seat personal item dimension and weight checker (104 airlines with explicit under-seat dimensions) plus EU Regulation (EU) 2026/2202 notes.
+- [Checked Luggage Size Calculator](https://luggagesizecheck.com/checked-luggage-size): Total linear dimensions (62 in / 158 cm) and Economy checked weight calculator across 34 direct-audited major airlines.
+- [About & Verification Methodology](https://luggagesizecheck.com/about): Two-tier data verification (34 Dec-2026 direct-audited flagship airlines + 137 global airlines adapted under MIT License), dual-unit rounding math, and correction contact (`hello@luggagesizecheck.com`).
+- [Privacy Policy](https://luggagesizecheck.com/privacy): 100% browser-local processing and anonymous analytics disclosure.
+- [Terms of Use](https://luggagesizecheck.com/terms): Independent travel utility disclaimer and airline verification guidance.
 
-## Core Pages
-- [Luggage Size Checker (Home)](https://luggagesizecheck.com/): Interactive carry-on, personal item, and checked bag dimension calculator with live visual preview and side-by-side airline comparison.
-- [Personal Item Size Checker](https://luggagesizecheck.com/personal-item-size): Under-seat personal item dimension checker and US/EU airline size comparison.
-
-## Verified Airline Reference Snapshot (Dec 2026)
-- **United Airlines (UA)**: Carry-on `22 × 14 × 9 in` (`56 × 35 × 23 cm`; most Basic Economy routes allow personal item only); Personal item `17 × 10 × 9 in` (`43 × 25 × 22 cm`); Checked `62 linear in` (`158 cm`), `50 lb` (`23 kg`).
-- **Delta Air Lines (DL)**: Carry-on `22 × 14 × 9 in` (`56 × 35 × 23 cm`); Checked `62 linear in` (`157 cm`), `50 lb` (`23 kg`).
-- **American Airlines (AA)**: Carry-on `22 × 14 × 9 in` (`56 × 36 × 23 cm`); Personal item `18 × 14 × 8 in` (`45 × 35 × 20 cm`); Checked `62 linear in` (`158 cm`), `50 lb` (`23 kg`).
-- **Southwest Airlines (WN)**: Carry-on `24 × 16 × 10 in` (including wheels, handles, and attachments); Checked `62 linear in` (`158 cm`), `50 lb` (`23 kg`).
-- **Frontier Airlines (F9)**: Personal item `18 × 14 × 8 in` (`35 lb`); Carry-on `24 × 16 × 10 in` (`35 lb`, paid add-on on most fares); Checked `62 linear in` (`40 lb`).
-- **Ryanair (FR)**: Free small bag `40 × 30 × 20 cm`; Priority & 2 Cabin Bags `55 × 40 × 20 cm` (`10 kg`).
-- **easyJet (U2)**: Free small cabin bag `45 × 36 × 20 cm`; Large cabin bag `56 × 45 × 25 cm` (including wheels and handles).
-- **Lufthansa (LH)**: Carry-on `55 × 40 × 23 cm` (`8 kg`); Short/medium-haul Economy Basic personal item `40 × 30 × 15 cm` (verified Dec 2026).
-- **British Airways (BA)**: Personal item `40 × 30 × 15 cm` (`16 × 12 × 6 in`); Cabin bag `56 × 45 × 25 cm` (`22 × 18 × 10 in`), `23 kg`.
-- **EU Passenger Rule Note**: Regulation (EU) 2026/2202 establishes a baseline `40 × 30 × 15 cm` free personal item standard taking effect on October 23, 2027; individual airline policies apply until then.
-
-## Disclaimer
-- Independent informational tool not affiliated with any airline. Baggage rules vary by ticket class, route, and aircraft—always verify final limits with your operating carrier before departure.
-
+## Key Verified Policy Notes (Dec 2026)
+- **US & Canada Mainline Carry-On**: Delta, American, United, Alaska, JetBlue, and WestJet enforce `22 × 14 × 9 in` (wheels & handles included); Air Canada enforces `55 × 40 × 23 cm` (`21.5 × 15.5 × 9 in`); Southwest and Frontier allow `24 × 16 × 10 in` (Frontier carry-on is paid, `35 lb` cap); Allegiant allows `22 × 16 × 10 in` (`55 × 40 × 25 cm`, paid).
+- **European Carry-On**: Ryanair Priority & Vueling (`55 × 40 × 20 cm`, `10 kg`), easyJet Large Cabin (`56 × 45 × 25 cm`, `15 kg`), Lufthansa/SWISS/SAS/Finnair/Turkish (`55 × 40 × 23 cm`, `8 kg`), Wizz Air Priority & Norwegian (`55 × 40 × 23 cm`, `10 kg`), Aer Lingus (`55 × 40 × 24 cm`, `10 kg`), Air France/KLM (`55 × 35 × 25 cm`, `12 kg` combined), British Airways (`56 × 45 × 25 cm`, `23 kg`), Iberia (`56 × 40 × 25 cm`, `10 kg`), TAP Air Portugal (`55 × 40 × 25 cm`, `10 kg`).
+- **Middle East & Asia-Pacific**: Emirates (`55 × 38 × 22 cm`, `7 kg`; Piece Concept checked `150 cm`), Qatar Airways (`50 × 37 × 25 cm`, `7 kg`), Etihad Airways (`50 × 40 × 25 cm`, `7 kg`), Singapore Airlines (`115 cm` linear, `7 kg`), ANA (`55 × 40 × 25 cm` AND `<= 115 cm` linear, `10 kg`), Korean Air (`55 × 40 × 20 cm`, `10 kg`), Qantas (`56 × 36 × 23 cm`, `7 kg`), Air New Zealand (`55 × 40 × 23 cm`, `118 cm` linear, `7 kg`).
+- **EU Statutory Floor**: Regulation (EU) 2026/2202 sets a minimum `40 × 30 × 15 cm` free under-seat personal item baseline taking effect October 23, 2027.

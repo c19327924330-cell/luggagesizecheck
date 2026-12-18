@@ -2,14 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://luggagesizecheck.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://luggagesizecheck.com/personal-item-size</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://luggagesizecheck.com/checked-luggage-size</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://luggagesizecheck.com/about</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://luggagesizecheck.com/privacy</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://luggagesizecheck.com/terms</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

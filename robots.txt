@@ -36,4 +36,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://luggagesizecheck.com/sitemap.xml
-
